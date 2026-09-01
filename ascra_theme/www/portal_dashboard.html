@@ -1,0 +1,92 @@
+{% extends "templates/web.html" %}
+{% block title %} {{ _("Portal Dashboard") }} {% endblock %}
+{% block page_content %}
+<div class="portal-dashboard-container">
+	<div class="portal-hero">
+		<h2>{{ _("Welcome back") }}, {{ user_full_name }}</h2>
+		<p class="text-muted">{{ _("A quiet overview of your account.") }}</p>
+	</div>
+	<div class="stat-grid">
+		<div class="stat-card tone-0">
+			<div>
+				<div class="label">{{ _("Orders") }}</div>
+				<div class="value">{{ stats.orders }}</div>
+			</div>
+			<iconify-icon icon="line-md:document-list" width="36"></iconify-icon>
+		</div>
+		<div class="stat-card tone-1">
+			<div>
+				<div class="label">{{ _("Invoices") }}</div>
+				<div class="value">{{ stats.invoices }}</div>
+			</div>
+			<iconify-icon icon="line-md:text-box" width="36"></iconify-icon>
+		</div>
+		<div class="stat-card tone-2">
+			<div>
+				<div class="label">{{ _("Outstanding") }}</div>
+				<div class="value">{{ frappe.format(stats.outstanding, "Currency") }}</div>
+			</div>
+			<iconify-icon icon="line-md:confirm" width="36"></iconify-icon>
+		</div>
+		<div class="stat-card tone-3">
+			<div>
+				<div class="label">{{ _("Open issues") }}</div>
+				<div class="value">{{ stats.issues }}</div>
+			</div>
+			<iconify-icon icon="line-md:alert-circle" width="36"></iconify-icon>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-6 mb-4">
+			<div class="ascra-card">
+				<header>
+					<span>{{ _("Recent Orders") }}</span>
+					<a href="/orders">{{ _("See all") }}</a>
+				</header>
+				{% if recent_orders %}
+				<table class="table mb-0">
+					<thead><tr><th>{{ _("ID") }}</th><th>{{ _("Date") }}</th><th>{{ _("Amount") }}</th><th>{{ _("Status") }}</th></tr></thead>
+					<tbody>
+					{% for order in recent_orders %}
+						<tr>
+							<td><a href="/orders/{{ order.name }}">{{ order.name }}</a></td>
+							<td>{{ frappe.format(order.transaction_date, "Date") }}</td>
+							<td>{{ frappe.format(order.grand_total, "Currency") }}</td>
+							<td>{{ order.status }}</td>
+						</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+				{% else %}
+				<div class="ascra-empty">{{ _("No recent orders yet.") }}</div>
+				{% endif %}
+			</div>
+		</div>
+		<div class="col-lg-6 mb-4">
+			<div class="ascra-card">
+				<header>
+					<span>{{ _("Recent Invoices") }}</span>
+					<a href="/invoices">{{ _("See all") }}</a>
+				</header>
+				{% if recent_invoices %}
+				<table class="table mb-0">
+					<thead><tr><th>{{ _("ID") }}</th><th>{{ _("Date") }}</th><th>{{ _("Amount") }}</th><th>{{ _("Status") }}</th></tr></thead>
+					<tbody>
+					{% for invoice in recent_invoices %}
+						<tr>
+							<td><a href="/invoices/{{ invoice.name }}">{{ invoice.name }}</a></td>
+							<td>{{ frappe.format(invoice.posting_date, "Date") }}</td>
+							<td>{{ frappe.format(invoice.grand_total, "Currency") }}</td>
+							<td>{{ invoice.status }}</td>
+						</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+				{% else %}
+				<div class="ascra-empty">{{ _("No recent invoices yet.") }}</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

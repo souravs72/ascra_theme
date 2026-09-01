@@ -1,0 +1,26 @@
+<nav class="vertical-sidebar">
+	<div class="app-logo">
+		<a class="logo d-inline-block" href="/app" title="{{ app_name or 'Ascra' }}">
+			{% if theme_settings and theme_settings.sidebar_logo %}
+			<img alt="{{ app_name or 'Ascra' }}" src="{{ theme_settings.sidebar_logo }}">
+			{% else %}
+			{% include "ascra_theme/templates/includes/brand.html" %}
+			{% endif %}
+		</a>
+	</div>
+	<div class="app-nav">
+		<ul class="main-nav p-0 mt-2">
+			<li class="menu-title"><span>{{ _("Workspace") }}</span></li>
+			{% for page in pages %}
+			<li>
+				<a href="/app/{{ page.name | lower | replace(' ', '-') }}">
+					<span class="sidebar-item-icon">
+						<iconify-icon icon="line-md:{{ page.custom_animated_icon or 'arrow-small-right' }}"></iconify-icon>
+					</span>
+					<span class="sidebar-item-label">{{ page.title }}</span>
+				</a>
+			</li>
+			{% endfor %}
+		</ul>
+	</div>
+</nav>

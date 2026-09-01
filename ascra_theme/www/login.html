@@ -1,0 +1,75 @@
+{% extends "templates/web.html" %}
+{% block title %} Login {% endblock %}
+{% block head_include %}
+<style>
+	.navbar, header, footer, .web-footer, .page-card { display: none !important; }
+	html, body { margin: 0; min-height: 100vh; }
+	body { background: var(--ascra-background, #F6F1E8); }
+</style>
+{% endblock %}
+{% block page_content %}
+<div class="login-split">
+	<aside class="login-panel">
+		<div>
+			{% set variant = "auth" %}
+			{% include "ascra_theme/templates/includes/brand.html" %}
+			<h1>{{ theme_settings.app_title if theme_settings and theme_settings.app_title else "Ascra" }}</h1>
+			<p>{{ theme_settings.tagline if theme_settings and theme_settings.tagline else "Quiet ink. A single ember." }}</p>
+		</div>
+		<div style="opacity:.55;font-size:12px;letter-spacing:.18em;text-transform:uppercase;">Ink &amp; Ember</div>
+	</aside>
+	<div class="login-form-wrap">
+		<div class="auth-card">
+			<section class="for-login">
+				<h3>{{ theme_settings.login_heading if theme_settings and theme_settings.login_heading else _("Welcome back") }}</h3>
+				<p class="subtitle">{{ theme_settings.login_subtitle if theme_settings and theme_settings.login_subtitle else _("Sign in to your Ascra workspace.") }}</p>
+				<form class="form-signin form-login" role="form">
+					<div class="form-group">
+						<label for="login_email">{{ _("Email address") }}</label>
+						<input type="text" id="login_email" class="form-control" placeholder="email@example.com" required autofocus autocomplete="username">
+					</div>
+					<div class="form-group">
+						<label for="login_password">{{ _("Password") }}</label>
+						<input type="password" id="login_password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+					</div>
+					<div class="form-meta" style="display:flex;justify-content:space-between;margin:12px 0 20px;font-size:14px;">
+						<a href="#forgot">{{ _("Forgot password?") }}</a>
+					</div>
+					<button class="btn-primary btn-login" type="submit">{{ _("Continue") }}</button>
+					<div class="terms" style="margin-top:20px;text-align:center;font-size:14px;">
+						{% if not disable_signup %}
+						<a href="#signup">{{ _("Create account") }}</a>
+						{% endif %}
+					</div>
+				</form>
+			</section>
+			<section class="for-signup {{ 'signup-disabled' if disable_signup else '' }}" style="display:none;">
+				<h3>{{ _("Create your account") }}</h3>
+				{%- if not disable_signup -%}
+				{{ signup_form_template }}
+				{%- else -%}
+				<p>{{ _("Signups are currently disabled for this site.") }}</p>
+				{%- endif -%}
+				<p style="margin-top:16px;"><a href="#login">{{ _("Back to sign in") }}</a></p>
+			</section>
+			<section class="for-forgot" style="display:none;">
+				<h3>{{ _("Forgot Password") }}</h3>
+				<form class="form-forgot" role="form">
+					<div class="form-group">
+						<label>{{ _("Email address") }}</label>
+						<input type="email" id="forgot_email" class="form-control" required autofocus>
+					</div>
+					<button class="btn-primary btn-forgot" type="submit">{{ _("Reset Password") }}</button>
+					<p style="margin-top:16px;"><a href="#login">{{ _("Back to Sign In") }}</a></p>
+				</form>
+			</section>
+		</div>
+	</div>
+</div>
+{% endblock %}
+{% block script %}
+<script>window.disable_signup = {{ disable_signup and "true" or "false" }};</script>
+<script>{% include "templates/includes/login/login.js" %}</script>
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block sidebar %}{% endblock %}

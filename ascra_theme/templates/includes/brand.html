@@ -1,0 +1,11 @@
+{%- set variant = variant | default("lockup") -%}
+<span class="ascra-brand ascra-brand--{{ variant }}" title="Ascra" aria-label="Ascra">
+	<img class="ascra-brand-mark" src="/assets/ascra_theme/images/ascra-mark.svg" alt="" width="36" height="36">
+	{%- if variant != "mark" -%}
+	<span class="ascra-brand-lockup">
+		<span class="ascra-brand-name">{{ theme_settings.app_title if theme_settings and theme_settings.app_title else "Ascra" }}</span>
+		<span class="ascra-brand-rule" aria-hidden="true"></span>
+		<span class="ascra-brand-sub">{{ theme_settings.tagline if theme_settings and theme_settings.tagline else "Ink & Ember" }}</span>
+	</span>
+	{%- endif -%}
+</span>

@@ -1,0 +1,77 @@
+.ascra-brand {
+	--ascra-brand-ink: var(--ascra-surface);
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	color: var(--ascra-brand-ink);
+	text-decoration: none !important;
+	line-height: 1;
+}
+
+.ascra-brand-mark {
+	flex: 0 0 auto;
+	width: 36px;
+	height: 36px;
+	display: block;
+}
+
+.ascra-brand-lockup {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	min-width: 0;
+}
+
+.ascra-brand-name {
+	font-family: var(--ascra-display);
+	font-weight: 600;
+	font-size: 22px;
+	letter-spacing: 0.12em;
+	color: var(--ascra-brand-ink);
+	white-space: nowrap;
+	line-height: 1;
+}
+
+.ascra-brand-rule {
+	display: block;
+	width: 18px;
+	height: 1px;
+	background: var(--ascra-accent);
+	opacity: 0.9;
+}
+
+.ascra-brand-sub {
+	font-family: var(--ascra-font);
+	font-weight: 600;
+	font-size: 8.5px;
+	letter-spacing: 0.32em;
+	text-transform: uppercase;
+	color: var(--ascra-accent);
+	white-space: nowrap;
+}
+
+.ascra-brand--mark .ascra-brand-lockup {
+	display: none;
+}
+
+.ascra-brand--auth {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 14px;
+}
+
+.ascra-brand--auth .ascra-brand-mark {
+	width: 52px;
+	height: 52px;
+}
+
+.ascra-brand--auth .ascra-brand-name {
+	font-size: 34px;
+}
+
+.navbar .navbar-brand .ascra-brand-mark {
+	width: 28px;
+	height: 28px;
+}

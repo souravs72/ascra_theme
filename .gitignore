@@ -1,0 +1,14 @@
+.DS_Store
+*.pyc
+*.egg-info
+*.swp
+tags
+node_modules
+__pycache__
+dist
+.vite
+*.log
+.env
+.env.*
+!.env.example
+frontend/dist

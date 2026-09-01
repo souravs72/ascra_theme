@@ -1,0 +1,18 @@
+{% extends "templates/web.html" %}
+{% block title %} {{ title or _("Message") }} {% endblock %}
+{% block head_include %}
+<style>
+	.navbar, header, footer, .page-card { display: none !important; }
+	body { background: var(--ascra-background, #F6F1E8); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+</style>
+{% endblock %}
+{% block page_content %}
+<div class="auth-card" style="margin:40px auto;">
+	{% include "ascra_theme/templates/includes/brand.html" %}
+	<h3 style="margin-top:20px;">{{ title or _("Message") }}</h3>
+	<p>{{ message or "" }}</p>
+	<p><a href="/login">{{ _("Back to sign in") }}</a></p>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block sidebar %}{% endblock %}

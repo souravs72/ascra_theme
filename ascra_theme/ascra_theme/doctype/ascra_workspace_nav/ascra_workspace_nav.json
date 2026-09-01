@@ -1,0 +1,45 @@
+{
+  "actions": [],
+  "creation": "2026-09-01 10:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "workspace",
+    "sort_order",
+    "icon"
+  ],
+  "fields": [
+    {
+      "fieldname": "workspace",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Workspace",
+      "options": "Workspace",
+      "reqd": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "sort_order",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "label": "Sort Order"
+    },
+    {
+      "fieldname": "icon",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Icon"
+    }
+  ],
+  "istable": 1,
+  "links": [],
+  "modified": "2026-09-01 10:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Ascra Theme",
+  "name": "Ascra Workspace Nav",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

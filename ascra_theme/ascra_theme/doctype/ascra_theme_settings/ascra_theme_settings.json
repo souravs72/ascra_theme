@@ -1,0 +1,175 @@
+{
+  "actions": [],
+  "creation": "2026-09-01 10:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "field_order": [
+    "branding_section",
+    "app_title",
+    "tagline",
+    "column_break_brand",
+    "sidebar_logo",
+    "favicon_image",
+    "colors_section",
+    "primary_color",
+    "accent_color",
+    "column_break_colors",
+    "background_color",
+    "surface_color",
+    "ink_color",
+    "preview_html",
+    "login_section",
+    "login_heading",
+    "column_break_login",
+    "login_subtitle",
+    "navigation_section",
+    "workspace_nav",
+    "fonts_section",
+    "fonts"
+  ],
+  "fields": [
+    {
+      "fieldname": "branding_section",
+      "fieldtype": "Section Break",
+      "label": "Branding"
+    },
+    {
+      "default": "Ascra",
+      "fieldname": "app_title",
+      "fieldtype": "Data",
+      "label": "App Title",
+      "reqd": 1
+    },
+    {
+      "default": "Quiet ink. A single ember.",
+      "fieldname": "tagline",
+      "fieldtype": "Data",
+      "label": "Tagline"
+    },
+    {
+      "fieldname": "column_break_brand",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "sidebar_logo",
+      "fieldtype": "Attach Image",
+      "label": "Sidebar Logo"
+    },
+    {
+      "fieldname": "favicon_image",
+      "fieldtype": "Attach Image",
+      "label": "Favicon"
+    },
+    {
+      "fieldname": "colors_section",
+      "fieldtype": "Section Break",
+      "label": "Color Tokens"
+    },
+    {
+      "default": "#243056",
+      "fieldname": "primary_color",
+      "fieldtype": "Color",
+      "label": "Primary (Ink)"
+    },
+    {
+      "default": "#C45C26",
+      "fieldname": "accent_color",
+      "fieldtype": "Color",
+      "label": "Accent (Ember)"
+    },
+    {
+      "fieldname": "column_break_colors",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "#F6F1E8",
+      "fieldname": "background_color",
+      "fieldtype": "Color",
+      "label": "Background (Parchment)"
+    },
+    {
+      "default": "#FFFCF7",
+      "fieldname": "surface_color",
+      "fieldtype": "Color",
+      "label": "Surface"
+    },
+    {
+      "default": "#1B2436",
+      "fieldname": "ink_color",
+      "fieldtype": "Color",
+      "label": "Ink"
+    },
+    {
+      "fieldname": "preview_html",
+      "fieldtype": "HTML",
+      "label": "Live Preview"
+    },
+    {
+      "fieldname": "login_section",
+      "fieldtype": "Section Break",
+      "label": "Login"
+    },
+    {
+      "default": "Welcome back",
+      "fieldname": "login_heading",
+      "fieldtype": "Data",
+      "label": "Login Heading"
+    },
+    {
+      "fieldname": "column_break_login",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "Sign in to your Ascra workspace.",
+      "fieldname": "login_subtitle",
+      "fieldtype": "Small Text",
+      "label": "Login Subtitle"
+    },
+    {
+      "fieldname": "navigation_section",
+      "fieldtype": "Section Break",
+      "label": "Workspace Navigation"
+    },
+    {
+      "fieldname": "workspace_nav",
+      "fieldtype": "Table",
+      "label": "Workspace Order",
+      "options": "Ascra Workspace Nav"
+    },
+    {
+      "fieldname": "fonts_section",
+      "fieldtype": "Section Break",
+      "label": "Fonts"
+    },
+    {
+      "fieldname": "fonts",
+      "fieldtype": "Table",
+      "label": "Fonts",
+      "options": "Ascra Font Setting"
+    }
+  ],
+  "issingle": 1,
+  "links": [],
+  "modified": "2026-09-01 10:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Ascra Theme",
+  "name": "Ascra Theme Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}
