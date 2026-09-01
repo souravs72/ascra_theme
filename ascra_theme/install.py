@@ -22,6 +22,7 @@ CUSTOM_FIELD_SPEC = {"Workspace": [WORKSPACE_FIELD]}
 def after_install():
 	create_custom_fields(CUSTOM_FIELD_SPEC, ignore_validate=True)
 	_ensure_default_settings()
+	_ensure_operations_icon()
 
 
 def after_migrate():
@@ -71,3 +72,8 @@ def _ensure_default_settings():
 		}
 	)
 	doc.insert(ignore_permissions=True)
+
+
+def _ensure_operations_icon():
+	if frappe.db.exists("Workspace", "Operations"):
+		frappe.db.set_value("Workspace", "Operations", "ascra_animated_icon", "gauge", update_modified=False)

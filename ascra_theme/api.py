@@ -1,6 +1,7 @@
 import frappe
 from frappe import _
 
+from ascra_theme.services.manufacturing_dashboard import get_operations_dashboard
 from ascra_theme.services.sidebar import get_sidebar_pages
 from ascra_theme.services.theme import get_boot_payload, get_tokens, reset_defaults
 from ascra_theme.utils.errors import ERROR_CODES, error, ok
@@ -41,3 +42,19 @@ def reset_theme():
 	except Exception as exc:
 		log_error("Reset theme failed", str(exc), exc=exc)
 		frappe.throw(_("Reset failed: {0}").format(str(exc)))
+
+
+@frappe.whitelist()
+def get_manufacturing_operations(company=None, from_date=None, to_date=None):
+	if frappe.session.user == "Guest":
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	try:
+		return ok(
+			"Operations",
+			get_operations_dashboard(company=company, from_date=from_date, to_date=to_date),
+		)
+	except frappe.PermissionError:
+		raise
+	except Exception as exc:
+		log_error("Operations dashboard failed", str(exc), exc=exc)
+		frappe.throw(_("Could not load operations dashboard."))

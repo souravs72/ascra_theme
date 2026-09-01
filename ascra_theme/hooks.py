@@ -10,6 +10,7 @@ app_include_css = [
 	"/assets/ascra_theme/css/tokens.css",
 	"/assets/ascra_theme/css/brand.css",
 	"/assets/ascra_theme/css/desk.css",
+	"/assets/ascra_theme/css/operations.css",
 ]
 app_include_js = [
 	"/assets/ascra_theme/vendor/iconify-icon.min.js",
