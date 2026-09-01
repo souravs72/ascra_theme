@@ -1,6 +1,11 @@
 import frappe
 from frappe import _
-from frappe.custom.doctype.custom_field.custom_field import create_custom_fields, delete_custom_fields
+from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+
+try:
+	from frappe.custom.doctype.custom_field.custom_field import delete_custom_fields
+except ImportError:
+	delete_custom_fields = None
 
 from ascra_theme.utils.colors import DEFAULT_TOKENS
 
@@ -24,7 +29,15 @@ def after_migrate():
 
 
 def before_uninstall():
-	delete_custom_fields(CUSTOM_FIELD_SPEC)
+	if delete_custom_fields:
+		delete_custom_fields(CUSTOM_FIELD_SPEC)
+		return
+	for doctype, fields in CUSTOM_FIELD_SPEC.items():
+		for field in fields:
+			fieldname = field.get("fieldname") if isinstance(field, dict) else field
+			custom_field = f"{doctype}-{fieldname}"
+			if frappe.db.exists("Custom Field", custom_field):
+				frappe.delete_doc("Custom Field", custom_field, ignore_permissions=True)
 
 
 def _ensure_default_settings():
