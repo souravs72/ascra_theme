@@ -1,6 +1,6 @@
 import frappe
 from frappe import _
-from frappe.utils import add_days, cint, flt, getdate, today
+from frappe.utils import add_days, cint, flt, formatdate, getdate, today
 
 OPEN_WO_STATUSES = ("Not Started", "In Process", "Submitted")
 CLOSED_WO_STATUSES = ("Completed", "Stopped", "Closed", "Cancelled")
@@ -23,6 +23,8 @@ def get_operations_dashboard(company=None, from_date=None, to_date=None):
 			"insight": _("Your roles do not include production, quality, or stock documents."),
 			"capabilities": caps,
 			"kpis": [],
+			"charts": {},
+			"tiles": [],
 			"actions": [],
 			"sections": {},
 			"filters": _filters(company, from_date, to_date),
@@ -63,6 +65,8 @@ def get_operations_dashboard(company=None, from_date=None, to_date=None):
 
 	actions = _sort_actions(actions)[:12]
 	persona = caps["persona"]
+	charts = _charts(filters, caps)
+	tiles = _summary_tiles(kpis, sections, charts)
 	return {
 		"available": True,
 		"persona": persona,
@@ -71,6 +75,8 @@ def get_operations_dashboard(company=None, from_date=None, to_date=None):
 		"insight": build_insight(kpis, actions, persona),
 		"capabilities": caps,
 		"kpis": kpis,
+		"charts": charts,
+		"tiles": tiles,
 		"actions": actions,
 		"sections": sections,
 		"quick_actions": _quick_actions(caps),
@@ -337,6 +343,8 @@ def _production(filters):
 			"title": _("Production"),
 			"status_mix": status_mix,
 			"open": [_wo_row(r) for r in open_rows],
+			"planned": planned,
+			"produced": produced,
 			"empty": _("No open work orders."),
 		},
 	}
@@ -480,7 +488,7 @@ def _floor(filters, caps):
 		)
 		section["job_cards"] = jobs
 		on_hold = [j for j in jobs if j.status == "On Hold"]
-		count_filters = {"docstatus": 1, "status": ["!=", "Completed"]}
+		count_filters = {"docstatus": ["<", 2], "status": ["in", OPEN_JOB_STATUSES]}
 		if filters.get("company"):
 			count_filters["company"] = filters["company"]
 		ongoing = cint(frappe.db.count("Job Card", count_filters))
@@ -722,6 +730,205 @@ def _delivery(filters):
 			"empty": _("No sales orders due in the next 3 days."),
 		},
 	}
+
+
+def _period_days(filters):
+	days = []
+	day = getdate(filters["from_date"])
+	end = getdate(filters["to_date"])
+	while day <= end and len(days) < 31:
+		days.append(day)
+		day = add_days(day, 1)
+	return days
+
+
+def _fill_series(days, by_day, *keys):
+	out = {key: [] for key in keys}
+	for day in days:
+		row = by_day.get(str(day), {})
+		for key in keys:
+			out[key].append(flt(row.get(key)))
+	return out
+
+
+def _charts(filters, caps):
+	days = _period_days(filters)
+	labels = [formatdate(day, "dd MMM") for day in days]
+	charts = {}
+	values = _values(filters)
+
+	if caps.get("work_order"):
+		rows = frappe.db.sql(
+			f"""
+			SELECT
+				DATE(IFNULL(wo.planned_start_date, wo.creation)) AS day,
+				wo.status,
+				COUNT(*) AS n,
+				IFNULL(SUM(wo.produced_qty), 0) AS produced
+			FROM `tabWork Order` wo
+			WHERE wo.docstatus = 1
+				{_company_sql(filters)}
+				AND DATE(IFNULL(wo.planned_start_date, wo.creation))
+					BETWEEN %(from_date)s AND %(to_date)s
+			GROUP BY day, wo.status
+			""",
+			values,
+			as_dict=True,
+		)
+		mix = {}
+		produced_by_day = {}
+		for row in rows:
+			key = str(getdate(row.day))
+			bucket = mix.setdefault(key, {})
+			bucket[row.status] = cint(row.n)
+			produced_by_day[key] = produced_by_day.get(key, 0) + flt(row.produced)
+		completed, in_process, not_started = [], [], []
+		produced = []
+		for day in days:
+			key = str(day)
+			bucket = mix.get(key, {})
+			completed.append(cint(bucket.get("Completed")))
+			in_process.append(cint(bucket.get("In Process")))
+			not_started.append(cint(bucket.get("Not Started")) + cint(bucket.get("Submitted")))
+			produced.append(flt(produced_by_day.get(key)))
+		charts["production"] = {
+			"title": _("Work orders"),
+			"subtitle": _("Status by planned start"),
+			"type": "bar",
+			"stacked": True,
+			"labels": labels,
+			"datasets": [
+				{"name": _("Completed"), "values": completed},
+				{"name": _("In Process"), "values": in_process},
+				{"name": _("Not Started"), "values": not_started},
+			],
+			"colors": ["#2f6b4f", "#c4892a", "#3a5f8a"],
+			"spark": produced,
+		}
+
+	if caps.get("quality"):
+		has_report_date = frappe.db.has_column("Quality Inspection", "report_date")
+		date_expr = "IFNULL(report_date, creation)" if has_report_date else "creation"
+		company_sql = " AND company = %(company)s" if filters.get("company") else ""
+		rows = frappe.db.sql(
+			f"""
+			SELECT
+				DATE({date_expr}) AS day,
+				SUM(CASE WHEN status = 'Accepted' THEN 1 ELSE 0 END) AS accepted,
+				SUM(CASE WHEN status = 'Rejected' THEN 1 ELSE 0 END) AS rejected
+			FROM `tabQuality Inspection`
+			WHERE docstatus = 1
+				{company_sql}
+				AND DATE({date_expr}) BETWEEN %(from_date)s AND %(to_date)s
+			GROUP BY day
+			""",
+			values,
+			as_dict=True,
+		)
+		by_day = {str(getdate(row.day)): row for row in rows}
+		series = _fill_series(days, by_day, "accepted", "rejected")
+		charts["quality"] = {
+			"title": _("Quality inspections"),
+			"subtitle": _("Accepted vs rejected"),
+			"type": "line",
+			"area": True,
+			"labels": labels,
+			"datasets": [
+				{"name": _("Accepted"), "values": series["accepted"]},
+				{"name": _("Rejected"), "values": series["rejected"]},
+			],
+			"colors": ["#2f6b4f", "#b5473a"],
+			"spark": [a + r for a, r in zip(series["accepted"], series["rejected"])],
+		}
+
+	if caps.get("downtime"):
+		rows = frappe.db.sql(
+			"""
+			SELECT DATE(from_time) AS day, IFNULL(SUM(downtime), 0) AS mins
+			FROM `tabDowntime Entry`
+			WHERE DATE(from_time) BETWEEN %(from_date)s AND %(to_date)s
+			GROUP BY day
+			""",
+			values,
+			as_dict=True,
+		)
+		by_day = {str(getdate(row.day)): {"mins": row.mins} for row in rows}
+		charts["downtime_spark"] = _fill_series(days, by_day, "mins")["mins"]
+
+	return charts
+
+
+def _kpi_map(kpis):
+	return {row["key"]: row for row in kpis}
+
+
+def _summary_tiles(kpis, sections, charts):
+	by_key = _kpi_map(kpis)
+	production = sections.get("production") or {}
+	quality = sections.get("quality") or {}
+	tiles = []
+	if by_key.get("achievement") or by_key.get("overdue"):
+		ach = by_key.get("achievement") or {}
+		overdue = by_key.get("overdue") or {}
+		tiles.append(
+			{
+				"key": "production",
+				"title": _("Production"),
+				"tone": "primary",
+				"delta": ach.get("display") or "—",
+				"delta_suffix": ach.get("suffix") or "",
+				"delta_hint": _("Plan this week"),
+				"metrics": [
+					{"label": _("Produced"), "value": _n(production.get("produced"))},
+					{"label": _("Planned"), "value": _n(production.get("planned"))},
+					{"label": _("Overdue"), "value": overdue.get("display") or "0"},
+				],
+				"spark": (charts.get("production") or {}).get("spark") or [],
+				"route": ["List", "Work Order"],
+			}
+		)
+	if by_key.get("downtime") or by_key.get("shortages") or by_key.get("job_cards"):
+		down = by_key.get("downtime") or {}
+		short = by_key.get("shortages") or {}
+		jobs = by_key.get("job_cards") or {}
+		tiles.append(
+			{
+				"key": "floor",
+				"title": _("Shop floor"),
+				"tone": "accent",
+				"delta": down.get("display") or "0",
+				"delta_suffix": down.get("suffix") or _("min"),
+				"delta_hint": _("Downtime today"),
+				"metrics": [
+					{"label": _("Short WOs"), "value": short.get("display") or "0"},
+					{"label": _("Job cards"), "value": jobs.get("display") or "0"},
+					{"label": _("Stops"), "value": down.get("display") or "0"},
+				],
+				"spark": charts.get("downtime_spark") or [],
+				"route": ["List", "Downtime Entry"],
+			}
+		)
+	if by_key.get("rejection") or by_key.get("at_risk"):
+		rej = by_key.get("rejection") or {}
+		risk = by_key.get("at_risk") or {}
+		tiles.append(
+			{
+				"key": "quality",
+				"title": _("Quality & delivery"),
+				"tone": "success",
+				"delta": rej.get("display") or "0",
+				"delta_suffix": rej.get("suffix") or "%",
+				"delta_hint": _("Rejection rate"),
+				"metrics": [
+					{"label": _("Accepted"), "value": _n(quality.get("accepted"))},
+					{"label": _("Rejected"), "value": _n(quality.get("rejected"))},
+					{"label": _("Due 3 days"), "value": risk.get("display") or "0"},
+				],
+				"spark": (charts.get("quality") or {}).get("spark") or [],
+				"route": ["List", "Quality Inspection"],
+			}
+		)
+	return tiles
 
 
 def _quick_actions(caps):

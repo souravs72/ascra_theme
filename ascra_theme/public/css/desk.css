@@ -337,7 +337,7 @@ body.ascra-theme-active .page-container {
 	max-width: 100% !important;
 	background: transparent !important;
 	border-bottom: none !important;
-	padding: 20px 24px 12px !important;
+	padding: 20px 32px 12px !important;
 	margin-top: 0 !important;
 }
 
@@ -363,7 +363,7 @@ body.ascra-theme-active[data-route^="Workspaces/"] .layout-main-section {
 	background: transparent !important;
 	border: none !important;
 	box-shadow: none !important;
-	padding: 0 24px 32px !important;
+	padding: 0 32px 32px !important;
 }
 
 body.ascra-theme-active .widget-group-head {

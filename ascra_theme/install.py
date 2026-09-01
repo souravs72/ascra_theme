@@ -1,3 +1,5 @@
+import json
+
 import frappe
 from frappe import _
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
@@ -23,6 +25,7 @@ def after_install():
 	create_custom_fields(CUSTOM_FIELD_SPEC, ignore_validate=True)
 	_ensure_default_settings()
 	_ensure_operations_icon()
+	_remove_manufacturing_desk_shortcut()
 
 
 def after_migrate():
@@ -77,3 +80,49 @@ def _ensure_default_settings():
 def _ensure_operations_icon():
 	if frappe.db.exists("Workspace", "Operations"):
 		frappe.db.set_value("Workspace", "Operations", "ascra_animated_icon", "gauge", update_modified=False)
+
+
+def _remove_manufacturing_desk_shortcut():
+	"""Drop the temporary Operations Desk patch off ERPNext's Manufacturing workspace.
+
+	The desk lives on the Operations workspace (this app) and the Page
+	manufacturing-operations. Do not keep a shortcut on Manufacturing.
+	"""
+	if not frappe.db.exists("Workspace", "Manufacturing"):
+		return
+
+	doc = frappe.get_doc("Workspace", "Manufacturing")
+	changed = False
+
+	for row in list(doc.shortcuts):
+		if (row.type or "") == "Page" and (row.link_to or "") == "manufacturing-operations":
+			doc.remove(row)
+			changed = True
+
+	try:
+		content = json.loads(doc.content or "[]")
+	except (TypeError, ValueError):
+		content = []
+
+	filtered = [
+		block
+		for block in content
+		if block.get("id") != "ascra-ops-desk"
+		and not (
+			block.get("type") == "shortcut"
+			and (block.get("data") or {}).get("shortcut_name") == "Operations Desk"
+		)
+	]
+	if len(filtered) != len(content):
+		doc.content = json.dumps(filtered)
+		changed = True
+
+	if not changed:
+		return
+
+	was_in_patch = frappe.flags.in_patch
+	frappe.flags.in_patch = True
+	try:
+		doc.save(ignore_permissions=True)
+	finally:
+		frappe.flags.in_patch = was_in_patch

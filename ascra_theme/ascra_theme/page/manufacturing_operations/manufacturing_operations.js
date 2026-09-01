@@ -102,6 +102,8 @@ ascra_theme.OperationsDesk = class OperationsDesk {
 			<div class="ascra-ops">
 				${this.hero_html(data)}
 				${this.kpis_html(data.kpis || [])}
+				${this.charts_html(data.charts || {})}
+				${this.tiles_html(data.tiles || [])}
 				<div class="ascra-ops-grid">
 					${this.actions_html(data.actions || [])}
 					${this.quick_html(data.quick_actions || [])}
@@ -117,18 +119,127 @@ ascra_theme.OperationsDesk = class OperationsDesk {
 		`;
 		this.$body.html(html);
 		this.bind();
+		this.mount_charts(data.charts || {});
 	}
 
 	hero_html(data) {
+		const insight = data && data.insight;
+		if (!insight) {
+			return "";
+		}
 		return `
 			<section class="ascra-ops-hero">
-				<div>
-					<p class="ascra-ops-kicker">${frappe.utils.escape_html(data.persona_label || "")}</p>
-					<h1>${frappe.utils.escape_html(data.headline)}</h1>
-					<p class="ascra-ops-insight">${frappe.utils.escape_html(data.insight)}</p>
-				</div>
+				<p class="ascra-ops-insight">${frappe.utils.escape_html(insight)}</p>
 			</section>
 		`;
+	}
+
+	charts_html(charts) {
+		const cards = [];
+		if (charts.production) {
+			cards.push(this.chart_card("production", charts.production));
+		}
+		if (charts.quality) {
+			cards.push(this.chart_card("quality", charts.quality));
+		}
+		if (!cards.length) return "";
+		return `<section class="ascra-ops-charts">${cards.join("")}</section>`;
+	}
+
+	chart_card(key, chart) {
+		return `
+			<section class="ascra-ops-card ascra-ops-chart-card">
+				<header>
+					<span>${frappe.utils.escape_html(chart.title)}</span>
+					<small>${frappe.utils.escape_html(chart.subtitle || "")}</small>
+				</header>
+				<div class="ascra-ops-chart" data-chart="${frappe.utils.escape_html(key)}"></div>
+			</section>
+		`;
+	}
+
+	tiles_html(tiles) {
+		if (!tiles.length) return "";
+		return `<section class="ascra-ops-tiles">${tiles.map((t) => this.tile_card(t)).join("")}</section>`;
+	}
+
+	tile_card(tile) {
+		const metrics = (tile.metrics || [])
+			.map(
+				(m) => `
+				<span>
+					<small>${frappe.utils.escape_html(m.label)}</small>
+					<strong>${frappe.utils.escape_html(String(m.value))}</strong>
+				</span>`
+			)
+			.join("");
+		return `
+			<div role="button" tabindex="0" class="ascra-ops-tile tone-${frappe.utils.escape_html(tile.tone)}" data-route='${JSON.stringify(tile.route)}'>
+				<div class="ascra-ops-tile-head">
+					<span class="label">${frappe.utils.escape_html(tile.title)}</span>
+					<span class="delta">${frappe.utils.escape_html(String(tile.delta))}${
+						tile.delta_suffix
+							? `<em>${frappe.utils.escape_html(tile.delta_suffix)}</em>`
+							: ""
+					}</span>
+				</div>
+				<p class="hint">${frappe.utils.escape_html(tile.delta_hint || "")}</p>
+				<div class="ascra-ops-tile-metrics">${metrics}</div>
+				${this.spark_svg(tile.spark || [])}
+			</div>
+		`;
+	}
+
+	spark_svg(values) {
+		const nums = (values || []).map((v) => Number(v) || 0);
+		if (nums.length < 2) return "";
+		const w = 280;
+		const h = 48;
+		const max = Math.max(...nums, 1);
+		const min = Math.min(...nums, 0);
+		const span = max - min || 1;
+		const pts = nums.map((v, i) => {
+			const x = (i / (nums.length - 1)) * w;
+			const y = h - ((v - min) / span) * (h - 6) - 3;
+			return `${x.toFixed(1)},${y.toFixed(1)}`;
+		});
+		const line = pts.join(" ");
+		const area = `0,${h} ${line} ${w},${h}`;
+		return `<svg class="ascra-ops-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+			<polygon points="${area}" fill="currentColor" opacity="0.22"></polygon>
+			<polyline points="${line}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></polyline>
+		</svg>`;
+	}
+
+	mount_charts(charts) {
+		if (!charts || typeof frappe.Chart !== "function") return;
+		this.$body.find(".ascra-ops-chart").each((_, node) => {
+			const key = node.getAttribute("data-chart");
+			const spec = charts[key];
+			if (!spec || !(spec.labels || []).length) return;
+			const options = {
+				data: {
+					labels: spec.labels,
+					datasets: spec.datasets || [],
+				},
+				type: spec.type || "bar",
+				height: 240,
+				colors: spec.colors || ["#243056", "#c45c26", "#2f6b4f"],
+				axisOptions: { shortenYAxisNumbers: 1 },
+				tooltipOptions: {},
+			};
+			if (spec.stacked) {
+				options.barOptions = { stacked: 1, spaceRatio: 0.35 };
+			}
+			if (spec.area) {
+				options.lineOptions = { regionFill: 1, hideDots: 0 };
+			}
+			try {
+				new frappe.Chart(node, options);
+			} catch (e) {
+				console.warn("Operations chart failed", key, e);
+			}
+		});
 	}
 
 	kpis_html(kpis) {
@@ -329,6 +440,12 @@ ascra_theme.OperationsDesk = class OperationsDesk {
 			}
 			if (Array.isArray(route) && route.length) {
 				frappe.set_route(route);
+			}
+		});
+		this.$body.find("[data-route][role='button']").on("keydown", function (e) {
+			if (e.key === "Enter" || e.key === " ") {
+				e.preventDefault();
+				$(this).trigger("click");
 			}
 		});
 	}

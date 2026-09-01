@@ -1,9 +1,27 @@
 /* Operations control tower — Ink & Ember. Loaded on Desk. */
 
+.page-manufacturing-operations .layout-main-section,
+.page-manufacturing-operations .layout-main-section-wrapper,
+[data-page-route="manufacturing-operations"] .layout-main-section,
+[data-page-route="manufacturing-operations"] .layout-main-section-wrapper {
+	background: var(--ascra-background);
+}
+
+.page-manufacturing-operations .page-head,
+[data-page-route="manufacturing-operations"] .page-head {
+	padding-left: 2rem !important;
+	padding-right: 2rem !important;
+}
+
+.page-manufacturing-operations .layout-main-section,
+[data-page-route="manufacturing-operations"] .layout-main-section {
+	padding: 0 2rem 2.5rem !important;
+}
+
 .ascra-ops {
-	max-width: 72rem;
+	max-width: 88rem;
 	margin: 0 auto;
-	padding: 0.5rem 0 2.5rem;
+	padding: 0.25rem 0 2.5rem;
 	color: var(--ascra-ink);
 	font-family: var(--ascra-font);
 }
@@ -20,30 +38,13 @@
 }
 
 .ascra-ops-hero {
-	margin-bottom: 1.5rem;
-}
-
-.ascra-ops-kicker {
-	font-size: 0.75rem;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--ascra-accent);
-	margin: 0 0 0.35rem;
-	font-weight: 600;
-}
-
-.ascra-ops-hero h1 {
-	font-family: var(--ascra-display);
-	font-size: 1.85rem;
-	font-weight: 700;
-	line-height: 1.2;
-	margin: 0 0 0.5rem;
-	color: var(--ascra-ink);
+	margin-bottom: 1.15rem;
 }
 
 .ascra-ops-insight {
 	margin: 0;
-	font-size: 1.05rem;
+	font-size: 0.95rem;
+	line-height: 1.45;
 	color: var(--ascra-muted);
 	max-width: 40rem;
 }
@@ -51,35 +52,46 @@
 .ascra-ops-kpis {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
-	gap: 0.75rem;
+	gap: 0.85rem;
 	margin-bottom: 1.25rem;
 }
 
 .ascra-ops-kpi {
 	appearance: none;
-	border: 1px solid var(--ascra-border);
+	border: 0;
 	background: var(--ascra-surface);
-	border-radius: var(--ascra-radius-lg);
-	box-shadow: var(--ascra-shadow);
-	padding: 0.9rem 1rem;
+	border-radius: 14px;
+	box-shadow: 0 0.35rem 1.1rem rgba(27, 36, 54, 0.07);
+	padding: 1rem 1.05rem 0.95rem;
 	text-align: left;
 	cursor: pointer;
 	display: flex;
 	flex-direction: column;
 	gap: 0.2rem;
 	transition: var(--ascra-transition);
-	border-top: 3px solid var(--ascra-border);
+	position: relative;
+	overflow: hidden;
+}
+
+.ascra-ops-kpi::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	background: var(--ascra-border);
 }
 
 .ascra-ops-kpi:hover {
-	box-shadow: var(--ascra-shadow-hover);
-	transform: translateY(-1px);
+	box-shadow: 0 0.55rem 1.4rem rgba(27, 36, 54, 0.12);
+	transform: translateY(-2px);
 }
 
-.ascra-ops-kpi.tone-success { border-top-color: var(--ascra-success); }
-.ascra-ops-kpi.tone-warning { border-top-color: var(--ascra-warning); }
-.ascra-ops-kpi.tone-danger { border-top-color: var(--ascra-danger); }
-.ascra-ops-kpi.tone-info { border-top-color: var(--ascra-info); }
+.ascra-ops-kpi.tone-success::before { background: var(--ascra-success); }
+.ascra-ops-kpi.tone-warning::before { background: var(--ascra-warning); }
+.ascra-ops-kpi.tone-danger::before { background: var(--ascra-danger); }
+.ascra-ops-kpi.tone-info::before { background: var(--ascra-info); }
 
 .ascra-ops-kpi .label {
 	font-size: 0.72rem;
@@ -121,10 +133,10 @@
 
 .ascra-ops-card {
 	background: var(--ascra-surface);
-	border: 1px solid var(--ascra-border);
-	border-radius: var(--ascra-radius-lg);
-	box-shadow: var(--ascra-shadow);
-	padding: 1rem 1.1rem 0.75rem;
+	border: 0;
+	border-radius: 14px;
+	box-shadow: 0 0.35rem 1.1rem rgba(27, 36, 54, 0.07);
+	padding: 1.1rem 1.2rem 0.9rem;
 	min-height: 8rem;
 }
 
@@ -132,6 +144,140 @@
 	font-weight: 650;
 	font-size: 0.95rem;
 	margin-bottom: 0.75rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+}
+
+.ascra-ops-card header small {
+	font-weight: 500;
+	font-size: 0.75rem;
+	color: var(--ascra-muted);
+}
+
+.ascra-ops-charts {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+	margin-bottom: 1.15rem;
+}
+
+.ascra-ops-chart-card {
+	min-height: 18rem;
+}
+
+.ascra-ops-chart {
+	min-height: 240px;
+}
+
+.ascra-ops-chart .graph-svg-tip,
+.ascra-ops-chart .chart-container {
+	font-family: var(--ascra-font);
+}
+
+.ascra-ops-tiles {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1rem;
+	margin-bottom: 1.15rem;
+}
+
+.ascra-ops-tile {
+	appearance: none;
+	border: 0;
+	border-radius: 14px;
+	padding: 1.1rem 1.15rem 0.35rem;
+	color: #fff;
+	cursor: pointer;
+	text-align: left;
+	box-shadow: 0 0.45rem 1.2rem rgba(27, 36, 54, 0.16);
+	transition: var(--ascra-transition);
+	display: flex;
+	flex-direction: column;
+	min-height: 11.5rem;
+}
+
+.ascra-ops-tile:hover {
+	transform: translateY(-2px);
+	filter: brightness(1.04);
+}
+
+.ascra-ops-tile.tone-primary {
+	background-color: var(--ascra-primary);
+	color: #fff;
+}
+.ascra-ops-tile.tone-accent {
+	background-color: var(--ascra-accent);
+	color: #fff;
+}
+.ascra-ops-tile.tone-success {
+	background-color: var(--ascra-success);
+	color: #fff;
+}
+
+.ascra-ops-tile-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.75rem;
+}
+
+.ascra-ops-tile .label {
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-weight: 650;
+	opacity: 0.85;
+}
+
+.ascra-ops-tile .delta {
+	font-family: var(--ascra-display);
+	font-size: 1.55rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.ascra-ops-tile .delta em {
+	font-style: normal;
+	font-size: 0.85rem;
+	margin-left: 0.2rem;
+	font-family: var(--ascra-font);
+	opacity: 0.85;
+}
+
+.ascra-ops-tile .hint {
+	margin: 0.35rem 0 0.85rem;
+	font-size: 0.78rem;
+	opacity: 0.8;
+}
+
+.ascra-ops-tile-metrics {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 0.5rem;
+}
+
+.ascra-ops-tile-metrics small {
+	display: block;
+	font-size: 0.68rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	opacity: 0.75;
+}
+
+.ascra-ops-tile-metrics strong {
+	display: block;
+	font-size: 1.05rem;
+	font-weight: 700;
+	margin-top: 0.1rem;
+}
+
+.ascra-ops-spark {
+	display: block;
+	width: calc(100% + 2.3rem);
+	margin: 0.7rem -1.15rem 0;
+	height: 52px;
+	color: #fff;
 }
 
 .ascra-ops-quiet {
@@ -281,11 +427,10 @@
 
 @media (max-width: 860px) {
 	.ascra-ops-grid,
-	.ascra-ops-grid-wide {
+	.ascra-ops-grid-wide,
+	.ascra-ops-charts,
+	.ascra-ops-tiles {
 		grid-template-columns: 1fr;
 	}
 
-	.ascra-ops-hero h1 {
-		font-size: 1.45rem;
-	}
 }

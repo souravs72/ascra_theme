@@ -9,8 +9,8 @@ app_logo_url = "/assets/ascra_theme/images/ascra-mark.svg"
 app_include_css = [
 	"/assets/ascra_theme/css/tokens.css",
 	"/assets/ascra_theme/css/brand.css",
-	"/assets/ascra_theme/css/desk.css",
-	"/assets/ascra_theme/css/operations.css",
+	"/assets/ascra_theme/css/desk.css?v=desk-3",
+	"/assets/ascra_theme/css/operations.css?v=desk-3",
 ]
 app_include_js = [
 	"/assets/ascra_theme/vendor/iconify-icon.min.js",
