@@ -4,7 +4,7 @@ Source of truth for the Ink & Ember system. Desk CSS, portal CSS, login, and The
 
 ## Memorable thing
 
-Quiet ink, a single ember. Serious ERP chrome with one warm action color. Not a teal tax-firm lockup.
+Quiet ink, a single ember. Serious ERP chrome with one warm action color.
 
 ## Aesthetic
 
@@ -31,7 +31,7 @@ Contrast floors: primary on surface and ember on parchment must stay at least 3:
 
 - UI: **Manrope** 400/500/600/700
 - Display / wordmark: **Fraunces** 600/700
-- Do not use Outfit, Inter, Roboto, or Cormorant Garamond here. Those belong to Naidapa.
+- Avoid generic system defaults (Inter, Roboto) for brand surfaces — use the Ascra stack above.
 
 ## Layout
 

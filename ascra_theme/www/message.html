@@ -2,16 +2,30 @@
 {% block title %} {{ title or _("Message") }} {% endblock %}
 {% block head_include %}
 <style>
-	.navbar, header, footer, .page-card { display: none !important; }
-	body { background: var(--ascra-background, #F6F1E8); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+	.navbar, header, footer, .page-card, .web-footer { display: none !important; }
+	html, body { margin: 0; min-height: 100dvh; }
+	body { background: var(--ascra-background, #F6F1E8); }
 </style>
 {% endblock %}
 {% block page_content %}
-<div class="auth-card" style="margin:40px auto;">
-	{% include "ascra_theme/templates/includes/brand.html" %}
-	<h3 style="margin-top:20px;">{{ title or _("Message") }}</h3>
-	<p>{{ message or "" }}</p>
-	<p><a href="/login">{{ _("Back to sign in") }}</a></p>
+<div class="login-split ascra-auth-page message-split">
+	{% include "ascra_theme/templates/includes/login_panel.html" %}
+	<div class="login-form-wrap">
+		<div class="login-form-surface" aria-hidden="true"></div>
+		<div class="auth-card message-card">
+			<div class="message-icon" aria-hidden="true">
+				<iconify-icon icon="line-md:confirm-circle" width="42" height="42"></iconify-icon>
+			</div>
+			<h3>{{ title or _("Message") }}</h3>
+			{% if message %}
+			<p class="message-body">{{ message }}</p>
+			{% endif %}
+			<div class="message-actions">
+				<a class="btn-primary message-primary" href="/login">{{ _("Back to sign in") }}</a>
+				<a class="message-secondary" href="/">{{ _("Go to website") }}</a>
+			</div>
+		</div>
+	</div>
 </div>
 {% endblock %}
 {% block footer %}{% endblock %}

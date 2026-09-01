@@ -1,4 +1,19 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap");
+/* Self-hosted fonts; run scripts/fetch-fonts.sh to populate /public/fonts. */
+@font-face {
+	font-family: "Manrope";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("/assets/ascra_theme/fonts/manrope-latin.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Fraunces";
+	font-style: normal;
+	font-weight: 600 700;
+	font-display: swap;
+	src: url("/assets/ascra_theme/fonts/fraunces-latin.woff2") format("woff2");
+}
 
 :root {
 	--ascra-primary: #243056;
@@ -38,7 +53,6 @@
 	--font-color: var(--ascra-ink);
 	--font-light-color: var(--ascra-muted);
 	--body-color: var(--ascra-background);
-	--np-bg: var(--ascra-background);
 	--sidebar-width: var(--ascra-sidebar-width);
 	--app-transition: var(--ascra-transition);
 }

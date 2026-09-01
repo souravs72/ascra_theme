@@ -1,10 +1,12 @@
 from frappe.www.login import get_context as _get_context
 from frappe.www.login import no_cache  # noqa: F401
 
-from ascra_theme.services.theme import get_settings
+from ascra_theme.services.theme import get_login_context, get_settings
 
 
 def get_context(context):
 	_get_context(context)
-	context.theme_settings = get_settings() or {}
+	settings = get_settings()
+	context.theme_settings = settings or {}
+	context.login_branding = get_login_context(settings)
 	return context

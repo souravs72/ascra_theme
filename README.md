@@ -1,62 +1,112 @@
 # Ascra Theme
 
-Ink & Ember desk, login, and portal theme for Frappe v15. Same job as `naidapa_theme` (custom desk shell, branded login, customer portal, workspace icons) with a different visual system and a thinner architecture.
+A token-driven Frappe theme for ERP deployments — custom desk shell, branded login, customer portal, and live theme controls. Built for manufacturing and finance workloads on Frappe v15 / ERPNext.
 
-**Memorable line:** Quiet ink. A single ember.
+## Features
 
-## What changed from Naidapa
+- **Desk shell** — Fixed dark sidebar, parchment workspace, collapsible navigation, workspace-aware routing
+- **Branded login** — Split-layout sign-in page with configurable logo, headlines, and capability highlights
+- **Theme Settings** — Single DocType for app title, colors, fonts, logos, login copy, and workspace nav order
+- **Theme Studio** — Vue frontend to preview and edit tokens without touching code
+- **Portal** — Styled customer dashboard at `/dashboard`
+- **Workspace icons** — Iconify `line-md` animated icons via a Workspace custom field
 
-| Surface | Naidapa / TaxMate | Ascra |
-|---|---|---|
-| Primary | Teal `#0f626a` | Ink navy `#243056` |
-| Accent | Gold `#b08d57` | Ember `#C45C26` |
-| Page background | Mint `#f5fbfb` | Parchment `#F6F1E8` |
-| Sidebar | Light | Dark ink, ember active state |
-| Type | Outfit + Cormorant | Manrope + Fraunces |
-| Login | Centered card, teal waves | Split: ink panel + parchment form |
-| Vendor CSS | 40k-line KI Admin bundle | Token CSS owned by this app |
+All visual tokens flow from **Ascra Theme Settings** into Desk through `boot_session`. Saving settings publishes `ascra_theme_updated` for live reload.
 
-Colors live in `Ascra Theme Settings` and are pushed to Desk through `boot_session`. Saving settings publishes `ascra_theme_updated`.
+## Requirements
 
-## Install
+- Frappe v15 (bench)
+- ERPNext or any Frappe app using standard Desk / website routes
+- Node.js 18+ (only if building Theme Studio frontend)
+
+## Installation
+
+Run from your **bench root**, not from inside this app folder.
 
 ```bash
 cd /path/to/frappe-bench
-bench get-app /home/ascra/Desktop/old-bench/apps/ascra_theme
-# or copy this folder into apps/ascra_theme
-bench --site <site> install-app ascra_theme
+
+# Register the app
+bench get-app https://github.com/souravs72/ascra_theme
+# — or, if the folder already exists under apps/:
+./env/bin/pip install -e apps/ascra_theme
+grep -qxF ascra_theme sites/apps.txt || echo ascra_theme >> sites/apps.txt
+
+bench --site <your-site> install-app ascra_theme
 bench build --app ascra_theme
-bench --site <site> clear-cache
+bench --site <your-site> clear-cache
 ```
 
-Do not install next to `naidapa_theme` on the same site. Both override `www/app.html`.
+If Python cannot import `ascra_theme`, run `pip install -e apps/ascra_theme` from the bench root first.
 
-## Use
+> **Note:** Only one desk-shell theme app should be active per site. Ascra Theme replaces the default desk layout via `www/app.html`.
 
-- Desk chrome: `/app`
-- Login: `/login`
-- Portal: `/dashboard` (Customer role)
-- Theme Studio: `/theme-studio`
-- Settings: **Ascra Theme Settings**
+## Configuration
 
-Workspace icons: set **Ascra Animated Icon** on a Workspace (Iconify `line-md` name).
+Open **Ascra Theme Settings** in Desk (System Manager).
 
-## Theme Studio frontend
+| Section | Controls |
+|---|---|
+| **Branding** | App title, tagline, sidebar logo, favicon |
+| **Color tokens** | Primary, accent, background, surface, ink — with contrast validation |
+| **Login page** | Logo, hero headline/subtext, form heading/subtitle, highlights, panel badge |
+| **Workspace nav** | Sidebar workspace order and labels |
+| **Fonts** | UI, display, and mono stacks (Manrope + Fraunces by default) |
+
+After changing settings, reload Desk to apply CSS variables everywhere.
+
+### Self-hosted fonts (optional)
+
+Bundled WOFF2 files ship with the app. To refresh or use on air-gapped sites:
+
+```bash
+mkdir -p apps/ascra_theme/ascra_theme/public/fonts
+curl -fsSL -o apps/ascra_theme/ascra_theme/public/fonts/manrope-latin.woff2 \
+  "https://cdn.jsdelivr.net/fontsource/fonts/manrope@latest/latin-400-normal.woff2"
+curl -fsSL -o apps/ascra_theme/ascra_theme/public/fonts/fraunces-latin.woff2 \
+  "https://cdn.jsdelivr.net/fontsource/fonts/fraunces@latest/latin-600-normal.woff2"
+bench build --app ascra_theme
+```
+
+Without font files, the theme falls back to system UI fonts.
+
+## Routes
+
+| URL | Purpose |
+|---|---|
+| `/app` | Desk (themed shell) |
+| `/login` | Branded sign-in |
+| `/dashboard` | Customer portal |
+| `/theme-studio` | Token editor UI |
+
+## Theme Studio (frontend)
 
 ```bash
 cd apps/ascra_theme/frontend
 yarn
-yarn build
+yarn build          # writes to ascra_theme/public/frontend/
 ```
 
-Dev server: `yarn dev` (proxies `/api` to port 8000).
+Development: `yarn dev` (proxies `/api` to port 8000).
+
+Verify build artifacts match source:
+
+```bash
+cd apps/ascra_theme/frontend && yarn build
+git diff --exit-code ../ascra_theme/public/frontend/
+```
 
 ## Tests
 
 ```bash
-bench --site <site> run-tests --app ascra_theme
+bench --site <your-site> set-config allow_tests true   # once per site
+bench --site <your-site> run-tests --app ascra_theme
 ```
+
+## Design reference
+
+Color, typography, and layout rules are documented in [DESIGN.md](DESIGN.md) (Ink & Ember palette: navy sidebar, parchment content, ember accent).
 
 ## License
 
-MIT. Ascra Technologies.
+MIT — see [LICENSE](license.txt).

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-theme-mode="{{ desk_theme.lower() }}" data-theme="{{ desk_theme.lower() }}" dir={{ layout_direction }}
+<html data-theme-mode="{{ desk_theme.lower() }}" data-theme="{{ desk_theme.lower() }}" dir="{{ layout_direction }}"
 	lang="{{ lang }}" xmlns="http://www.w3.org/1999/xhtml">
 <head>
 	<meta charset="UTF-8">
@@ -10,7 +10,7 @@
 	{{ include_style(include) }}
 	{%- endfor -%}
 </head>
-<body>
+<body class="ascra-theme-active">
 	{% include "ascra_theme/templates/includes/desk/main.html" %}
 	<div id="all-symbols" style="display:none"></div>
 	<div id="build-events-overlay"></div>
@@ -31,7 +31,31 @@
 		{% endfor %}
 	</script>
 	{% for include in include_js %}
+	{%- if include.endswith('ascra_theme/js/ascra_theme.js') -%}
+	<script type="text/javascript" src="/assets/ascra_theme/js/ascra_theme.js?v={{ build_version }}"></script>
+	{%- else -%}
 	{{ include_script(include) }}
+	{%- endif -%}
 	{% endfor %}
+	<script type="text/javascript">
+		// ascra_theme desk patches must not interrupt Frappe Application startup.
+		// If startup was interrupted, frappe.app.logout is missing and the user menu breaks.
+		(function () {
+			function restore_frappe_app() {
+				if (typeof frappe.app?.logout === "function") return;
+				if (typeof frappe.start_app !== "function") return;
+				try {
+					frappe.start_app();
+				} catch (error) {
+					console.warn("[ascra_theme] unable to restore frappe.app:", error);
+				}
+			}
+			if (window.jQuery) {
+				jQuery(window).on("load", () => setTimeout(restore_frappe_app, 0));
+			} else {
+				window.addEventListener("load", () => setTimeout(restore_frappe_app, 0));
+			}
+		})();
+	</script>
 </body>
 </html>

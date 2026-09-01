@@ -3,8 +3,8 @@ frappe.ui.form.on("Ascra Theme Settings", {
 		frm.add_custom_button(__("Open Theme Studio"), () => {
 			window.open("/theme-studio", "_blank");
 		});
-		frm.add_custom_button(__("Reset to Ascra defaults"), () => {
-			frappe.confirm(__("Restore the Ink & Ember palette?"), () => {
+		frm.add_custom_button(__("Reset theme defaults"), () => {
+			frappe.confirm(__("Restore default colors and login copy?"), () => {
 				frappe.call({
 					method: "ascra_theme.api.reset_theme",
 					freeze: true,
@@ -56,7 +56,7 @@ function render_preview(frm) {
 			<div style="display:flex;gap:12px;align-items:center;">
 				<div style="width:140px;background:${ink};color:${surface};padding:12px;border-radius:10px;font-size:12px;">Sidebar</div>
 				<div style="flex:1;background:${surface};border:1px solid ${primary}22;border-radius:10px;padding:12px;">
-					<div style="font-weight:600;color:${ink};">${frappe.utils.escape_html(frm.doc.app_title || "Ascra")}</div>
+					<div style="font-weight:600;color:${ink};">${frappe.utils.escape_html(frm.doc.app_title || __("ERP"))}</div>
 					<div style="font-size:12px;color:${accent};margin-top:4px;">${frappe.utils.escape_html(frm.doc.tagline || "")}</div>
 					<button type="button" style="margin-top:10px;background:${accent};color:#fff;border:0;border-radius:8px;padding:6px 12px;">Primary action</button>
 				</div>

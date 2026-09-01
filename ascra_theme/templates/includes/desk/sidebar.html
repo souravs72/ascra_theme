@@ -1,10 +1,36 @@
-<nav class="vertical-sidebar">
+<nav class="vertical-sidebar dark-sidebar" aria-label="{{ _('Application sidebar') }}">
 	<div class="app-logo">
-		<a class="logo d-inline-block" href="/app" title="{{ app_name or 'Ascra' }}">
-			{% if theme_settings and theme_settings.sidebar_logo %}
-			<img alt="{{ app_name or 'Ascra' }}" src="{{ theme_settings.sidebar_logo }}">
+		<a class="logo d-inline-block ascra-sidebar-brand-link" href="/app" title="{{ app_name or 'Ascra' }}">
+			{% set variant = "sidebar" %}
+			{% if theme_settings and theme_settings.get('sidebar_logo') %}
+			<img
+				class="ascra-sidebar-logo"
+				alt="{{ app_name or (theme_settings.app_title if theme_settings and theme_settings.app_title else '') }}"
+				src="{{ theme_settings.sidebar_logo }}"
+				data-ascra-logo-fallback="1"
+			>
+			<span class="ascra-sidebar-brand-fallback" hidden>
+				{% include "ascra_theme/templates/includes/brand.html" %}
+			</span>
 			{% else %}
-			{% include "ascra_theme/templates/includes/brand.html" %}
+			<span class="ascra-brand ascra-brand--sidebar" title="{{ app_name or (theme_settings.app_title if theme_settings and theme_settings.app_title else '') }}" aria-label="{{ app_name or (theme_settings.app_title if theme_settings and theme_settings.app_title else '') }}">
+				<img
+					class="ascra-brand-mark ascra-brand-mark--sidebar ascra-sidebar-mark"
+					src="/assets/ascra_theme/images/ascra-mark-sidebar.svg?v=2"
+					alt=""
+					width="40"
+					height="40"
+					loading="eager"
+					decoding="sync"
+				>
+				<span class="ascra-brand-lockup">
+					<span class="ascra-brand-name">{{ app_name or (theme_settings.app_title if theme_settings and theme_settings.app_title else "") }}</span>
+					{% if theme_settings and theme_settings.tagline %}
+					<span class="ascra-brand-rule" aria-hidden="true"></span>
+					<span class="ascra-brand-sub">{{ theme_settings.tagline }}</span>
+					{% endif %}
+				</span>
+			</span>
 			{% endif %}
 		</a>
 	</div>
@@ -13,9 +39,9 @@
 			<li class="menu-title"><span>{{ _("Workspace") }}</span></li>
 			{% for page in pages %}
 			<li>
-				<a href="/app/{{ page.name | lower | replace(' ', '-') }}">
+				<a href="{{ page.route }}">
 					<span class="sidebar-item-icon">
-						<iconify-icon icon="line-md:{{ page.custom_animated_icon or 'arrow-small-right' }}"></iconify-icon>
+						<iconify-icon icon="line-md:{{ page.animated_icon or 'arrow-small-right' }}"></iconify-icon>
 					</span>
 					<span class="sidebar-item-label">{{ page.title }}</span>
 				</a>

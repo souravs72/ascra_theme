@@ -1,11 +1,19 @@
 {%- set variant = variant | default("lockup") -%}
-<span class="ascra-brand ascra-brand--{{ variant }}" title="Ascra" aria-label="Ascra">
-	<img class="ascra-brand-mark" src="/assets/ascra_theme/images/ascra-mark.svg" alt="" width="36" height="36">
+{%- set app_title = login_branding.app_title if login_branding is defined else (theme_settings.app_title if theme_settings and theme_settings.app_title else (app_name if app_name is defined else "")) -%}
+{%- set tagline = login_branding.tagline if login_branding is defined else (theme_settings.tagline if theme_settings and theme_settings.tagline else "") -%}
+{%- set logo_src = login_branding.brand_logo if login_branding is defined else (theme_settings.login_logo if theme_settings and theme_settings.get("login_logo") else (theme_settings.sidebar_logo if theme_settings and theme_settings.get("sidebar_logo") else "")) -%}
+{%- if not logo_src -%}
+	{%- set logo_src = "/assets/ascra_theme/images/ascra-mark-sidebar.svg" if variant == "sidebar" else "/assets/ascra_theme/images/ascra-mark.svg" -%}
+{%- endif -%}
+<span class="ascra-brand ascra-brand--{{ variant }}" title="{{ app_title }}" aria-label="{{ app_title }}">
+	<img class="ascra-brand-mark{% if variant == 'sidebar' %} ascra-brand-mark--sidebar{% endif %}{% if variant == 'auth' %} ascra-brand-mark--auth{% endif %}" src="{{ logo_src }}" alt="" width="{% if variant == 'auth' %}56{% elif variant == 'sidebar' %}40{% else %}36{% endif %}" height="{% if variant == 'auth' %}56{% elif variant == 'sidebar' %}40{% else %}36{% endif %}">
 	{%- if variant != "mark" -%}
 	<span class="ascra-brand-lockup">
-		<span class="ascra-brand-name">{{ theme_settings.app_title if theme_settings and theme_settings.app_title else "Ascra" }}</span>
+		<span class="ascra-brand-name">{{ app_title }}</span>
+		{%- if tagline and variant != "auth" -%}
 		<span class="ascra-brand-rule" aria-hidden="true"></span>
-		<span class="ascra-brand-sub">{{ theme_settings.tagline if theme_settings and theme_settings.tagline else "Ink & Ember" }}</span>
+		<span class="ascra-brand-sub">{{ tagline }}</span>
+		{%- endif -%}
 	</span>
 	{%- endif -%}
 </span>

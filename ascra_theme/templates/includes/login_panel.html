@@ -1,0 +1,40 @@
+<aside class="login-panel">
+	<div class="login-panel-accent" aria-hidden="true"></div>
+	<div class="login-panel-noise" aria-hidden="true"></div>
+
+	<div class="login-panel-inner">
+		<header class="login-panel-header">
+			{% set variant = "auth" %}
+			{% include "ascra_theme/templates/includes/brand.html" %}
+		</header>
+
+		<div class="login-hero">
+			<h1 class="login-hero-title">{{ login_branding.login_headline }}</h1>
+			<p class="login-hero-subtext">{{ login_branding.login_hero_subtext }}</p>
+		</div>
+
+		<div class="login-pillars" aria-label="{{ _('Platform capabilities') }}">
+			{% for pillar in login_branding.login_pillars %}
+			<article class="login-pillar">
+				<span class="login-pillar-icon" aria-hidden="true">
+					<iconify-icon icon="line-md:{{ pillar.icon }}" width="20" height="20"></iconify-icon>
+				</span>
+				<div class="login-pillar-copy">
+					<h2 class="login-pillar-label">{{ _(pillar.label) }}</h2>
+					<p class="login-pillar-desc">{{ _(pillar.desc) }}</p>
+				</div>
+			</article>
+			{% endfor %}
+		</div>
+	</div>
+
+	<footer class="login-panel-footer">
+		{% if login_branding.login_panel_badge %}
+		<span class="login-panel-badge">{{ login_branding.login_panel_badge }}</span>
+		{% endif %}
+		<span class="login-panel-trust">
+			<iconify-icon icon="line-md:lock-twotone" width="14" height="14"></iconify-icon>
+			{{ _("Secure workspace access") }}
+		</span>
+	</footer>
+</aside>

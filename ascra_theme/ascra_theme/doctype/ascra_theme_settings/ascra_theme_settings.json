@@ -20,9 +20,14 @@
     "ink_color",
     "preview_html",
     "login_section",
-    "login_heading",
+    "login_logo",
+    "login_panel_badge",
     "column_break_login",
+    "login_hero_headline",
+    "login_hero_subtext",
+    "login_heading",
     "login_subtitle",
+    "login_highlights",
     "navigation_section",
     "workspace_nav",
     "fonts_section",
@@ -35,17 +40,16 @@
       "label": "Branding"
     },
     {
-      "default": "Ascra",
       "fieldname": "app_title",
       "fieldtype": "Data",
       "label": "App Title",
       "reqd": 1
     },
     {
-      "default": "Quiet ink. A single ember.",
       "fieldname": "tagline",
       "fieldtype": "Data",
-      "label": "Tagline"
+      "label": "Tagline",
+      "description": "Shown on the login panel and desk sidebar under the app name"
     },
     {
       "fieldname": "column_break_brand",
@@ -108,23 +112,51 @@
     {
       "fieldname": "login_section",
       "fieldtype": "Section Break",
-      "label": "Login"
+      "label": "Login Page"
     },
     {
-      "default": "Welcome back",
-      "fieldname": "login_heading",
+      "fieldname": "login_logo",
+      "fieldtype": "Attach Image",
+      "label": "Login Logo",
+      "description": "Logo on the login panel. Falls back to Sidebar Logo when empty."
+    },
+    {
+      "fieldname": "login_panel_badge",
       "fieldtype": "Data",
-      "label": "Login Heading"
+      "label": "Login Panel Badge",
+      "description": "Small footer label on the login panel (e.g. Manufacturing ERP)"
     },
     {
       "fieldname": "column_break_login",
       "fieldtype": "Column Break"
     },
     {
-      "default": "Sign in to your Ascra workspace.",
+      "fieldname": "login_hero_headline",
+      "fieldtype": "Data",
+      "label": "Login Hero Headline",
+      "description": "Large headline on the left login panel"
+    },
+    {
+      "fieldname": "login_hero_subtext",
+      "fieldtype": "Small Text",
+      "label": "Login Hero Subtext",
+      "description": "Supporting line under the login panel headline"
+    },
+    {
+      "fieldname": "login_heading",
+      "fieldtype": "Data",
+      "label": "Sign-in Form Heading"
+    },
+    {
       "fieldname": "login_subtitle",
       "fieldtype": "Small Text",
-      "label": "Login Subtitle"
+      "label": "Sign-in Form Subtitle"
+    },
+    {
+      "fieldname": "login_highlights",
+      "fieldtype": "Small Text",
+      "label": "Login Highlights",
+      "description": "One feature highlight per line, shown as bullets on the login panel"
     },
     {
       "fieldname": "navigation_section",

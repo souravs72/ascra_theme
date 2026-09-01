@@ -45,11 +45,15 @@ website_context = {
 
 after_install = "ascra_theme.install.after_install"
 after_migrate = "ascra_theme.install.after_migrate"
+before_uninstall = "ascra_theme.install.before_uninstall"
 boot_session = "ascra_theme.boot.boot_session"
 
 doc_events = {
 	"Ascra Theme Settings": {
 		"validate": "ascra_theme.services.theme.validate_settings",
 		"on_update": "ascra_theme.services.theme.on_settings_update",
-	}
+	},
+	"Workspace": {
+		"validate": "ascra_theme.services.sidebar.validate_workspace_icon",
+	},
 }
