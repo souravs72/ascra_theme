@@ -9,54 +9,66 @@ body,
 	color: var(--ascra-ink, #1b2436);
 }
 
-/* Native Frappe Desk Sidebar — blue/navy ink background */
+/* Native Frappe Desk Sidebar — blue/navy ink background with light text & icons */
 .layout-side-section .desk-sidebar,
 .layout-side-section .standard-sidebar,
 .desk-sidebar {
 	background-color: var(--ascra-ink, #1b2436);
 	border-radius: var(--border-radius-md, 8px);
 	padding: 8px;
+	--text-color: rgba(255, 252, 247, 0.88);
+	--text-muted: rgba(255, 252, 247, 0.6);
+	--icon-stroke: rgba(255, 252, 247, 0.85);
+	--icon-fill: transparent;
 }
 
-.layout-side-section .desk-sidebar .standard-sidebar-label,
 .desk-sidebar .standard-sidebar-label {
-	color: rgba(255, 252, 247, 0.58);
+	color: rgba(255, 252, 247, 0.58) !important;
 }
 
-.layout-side-section .desk-sidebar .standard-sidebar-item > a,
-.layout-side-section .desk-sidebar .desk-sidebar-item .item-anchor,
 .desk-sidebar .standard-sidebar-item > a,
-.desk-sidebar .desk-sidebar-item .item-anchor {
-	color: rgba(255, 252, 247, 0.86);
+.desk-sidebar .desk-sidebar-item .item-anchor,
+.desk-sidebar .sidebar-item-label {
+	color: rgba(255, 252, 247, 0.88) !important;
 }
 
-.layout-side-section .desk-sidebar .standard-sidebar-item > a .icon,
-.layout-side-section .desk-sidebar .desk-sidebar-item .item-anchor .icon,
-.desk-sidebar .standard-sidebar-item > a svg,
-.desk-sidebar .desk-sidebar-item .item-anchor svg {
-	stroke: rgba(255, 252, 247, 0.82);
+.desk-sidebar .standard-sidebar-item .icon,
+.desk-sidebar .standard-sidebar-item .es-icon,
+.desk-sidebar .desk-sidebar-item .icon,
+.desk-sidebar .desk-sidebar-item .es-icon,
+.desk-sidebar .standard-sidebar-item svg,
+.desk-sidebar .desk-sidebar-item svg {
+	--icon-stroke: rgba(255, 252, 247, 0.85);
+	stroke: rgba(255, 252, 247, 0.85) !important;
 }
 
-.layout-side-section .desk-sidebar .standard-sidebar-item:hover,
-.layout-side-section .desk-sidebar .desk-sidebar-item:hover {
-	background-color: rgba(255, 252, 247, 0.1);
+.desk-sidebar .standard-sidebar-item:hover,
+.desk-sidebar .desk-sidebar-item:hover {
+	background-color: rgba(255, 252, 247, 0.1) !important;
 }
 
-.layout-side-section .desk-sidebar .standard-sidebar-item.selected,
-.layout-side-section .desk-sidebar .desk-sidebar-item.selected {
-	background-color: var(--ascra-accent, #c45c26);
+.desk-sidebar .standard-sidebar-item.selected,
+.desk-sidebar .desk-sidebar-item.selected {
+	background-color: var(--ascra-accent, #c45c26) !important;
+	--text-color: #fffcf7;
+	--icon-stroke: #fffcf7;
 }
 
-.layout-side-section .desk-sidebar .standard-sidebar-item.selected > a,
-.layout-side-section .desk-sidebar .desk-sidebar-item.selected .item-anchor,
 .desk-sidebar .standard-sidebar-item.selected > a,
-.desk-sidebar .desk-sidebar-item.selected .item-anchor {
-	color: #fffcf7;
+.desk-sidebar .desk-sidebar-item.selected .item-anchor,
+.desk-sidebar .standard-sidebar-item.selected .sidebar-item-label,
+.desk-sidebar .desk-sidebar-item.selected .sidebar-item-label {
+	color: #fffcf7 !important;
 }
 
-.layout-side-section .desk-sidebar .standard-sidebar-item.selected svg,
-.desk-sidebar .standard-sidebar-item.selected svg {
-	stroke: #fffcf7;
+.desk-sidebar .standard-sidebar-item.selected .icon,
+.desk-sidebar .standard-sidebar-item.selected .es-icon,
+.desk-sidebar .desk-sidebar-item.selected .icon,
+.desk-sidebar .desk-sidebar-item.selected .es-icon,
+.desk-sidebar .standard-sidebar-item.selected svg,
+.desk-sidebar .desk-sidebar-item.selected svg {
+	--icon-stroke: #fffcf7;
+	stroke: #fffcf7 !important;
 }
 
 /* Dashboard cards & surfaces */
