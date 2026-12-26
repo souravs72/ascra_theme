@@ -1,16 +1,13 @@
 frappe.ui.form.on("Ascra Theme Settings", {
 	refresh(frm) {
-		frm.add_custom_button(__("Open Theme Studio"), () => {
-			window.open("/theme-studio", "_blank");
-		});
-		frm.add_custom_button(__("Reset theme defaults"), () => {
-			frappe.confirm(__("Restore default colors and login copy?"), () => {
+		frm.add_custom_button(__("Reset default colors"), () => {
+			frappe.confirm(__("Restore default colors?"), () => {
 				frappe.call({
 					method: "ascra_theme.api.reset_theme",
 					freeze: true,
 					callback() {
 						frm.reload_doc();
-						frappe.show_alert({ message: __("Theme restored"), indicator: "green" });
+						frappe.show_alert({ message: __("Colors restored"), indicator: "green" });
 					},
 				});
 			});
@@ -33,7 +30,7 @@ frappe.ui.form.on("Ascra Theme Settings", {
 	surface_color: render_preview,
 	ink_color: render_preview,
 	after_save(frm) {
-		frappe.show_alert({ message: __("Theme saved. Reload Desk to see every surface."), indicator: "green" });
+		frappe.show_alert({ message: __("Colors saved."), indicator: "green" });
 		render_preview(frm);
 	},
 });
@@ -46,19 +43,18 @@ function render_preview(frm) {
 	const ink = frm.doc.ink_color || "#1B2436";
 	const html = `
 		<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:8px;">
-			${swatch("Ink", primary)}
-			${swatch("Ember", accent)}
-			${swatch("Parchment", background)}
+			${swatch("Primary", primary)}
+			${swatch("Accent", accent)}
+			${swatch("Dashboard", background)}
 			${swatch("Surface", surface)}
-			${swatch("Text ink", ink)}
+			${swatch("Sidebar", ink)}
 		</div>
 		<div style="margin-top:16px;padding:16px;border-radius:12px;background:${background};border:1px solid ${primary}22;">
 			<div style="display:flex;gap:12px;align-items:center;">
-				<div style="width:140px;background:${ink};color:${surface};padding:12px;border-radius:10px;font-size:12px;">Sidebar</div>
-				<div style="flex:1;background:${surface};border:1px solid ${primary}22;border-radius:10px;padding:12px;">
-					<div style="font-weight:600;color:${ink};">${frappe.utils.escape_html(frm.doc.app_title || __("ERP"))}</div>
-					<div style="font-size:12px;color:${accent};margin-top:4px;">${frappe.utils.escape_html(frm.doc.tagline || "")}</div>
-					<button type="button" style="margin-top:10px;background:${accent};color:#fff;border:0;border-radius:8px;padding:6px 12px;">Primary action</button>
+				<div style="width:140px;background:${ink};color:${surface};padding:12px;border-radius:8px;font-size:12px;">Sidebar</div>
+				<div style="flex:1;background:${surface};border:1px solid ${primary}22;border-radius:8px;padding:12px;">
+					<div style="font-weight:600;color:${ink};">${__("Dashboard Preview")}</div>
+					<button type="button" style="margin-top:10px;background:${accent};color:#fff;border:0;border-radius:6px;padding:6px 12px;">${__("Action")}</button>
 				</div>
 			</div>
 		</div>`;
@@ -66,7 +62,7 @@ function render_preview(frm) {
 }
 
 function swatch(label, color) {
-	return `<div style="border:1px solid #e4ddd2;border-radius:10px;overflow:hidden;background:#fffcf7;">
+	return `<div style="border:1px solid #e4ddd2;border-radius:8px;overflow:hidden;background:#fffcf7;">
 		<div style="height:42px;background:${color};"></div>
 		<div style="padding:8px 10px;font-size:11px;color:#1b2436;">${label}<br><code>${color}</code></div>
 	</div>`;
