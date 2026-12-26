@@ -20,6 +20,8 @@
 	--primary-color: var(--ascra-primary);
 	--primary-hover: var(--ascra-primary-hover);
 	--bg-color: var(--ascra-background);
+	--fg-color: var(--ascra-surface);
+	--card-bg: var(--ascra-surface);
 	--surface-color: var(--ascra-surface);
 	--text-primary: var(--ascra-ink);
 	--text-secondary: var(--ascra-muted);

@@ -6,16 +6,16 @@ app_email = "hello@ascra.dev"
 app_license = "mit"
 
 app_include_css = [
-	"/assets/ascra_theme/css/tokens.css?v=3",
-	"/assets/ascra_theme/css/desk.css?v=3",
+	"/assets/ascra_theme/css/tokens.css?v=4",
+	"/assets/ascra_theme/css/desk.css?v=4",
 ]
 app_include_js = [
-	"/assets/ascra_theme/js/ascra_theme.js?v=3",
+	"/assets/ascra_theme/js/ascra_theme.js?v=4",
 ]
 
 web_include_css = [
-	"/assets/ascra_theme/css/tokens.css?v=3",
-	"/assets/ascra_theme/css/web.css?v=3",
+	"/assets/ascra_theme/css/tokens.css?v=4",
+	"/assets/ascra_theme/css/web.css?v=4",
 ]
 
 after_install = "ascra_theme.install.after_install"

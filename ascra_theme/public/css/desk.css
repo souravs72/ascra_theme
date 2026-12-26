@@ -22,6 +22,12 @@ body,
 	--icon-fill: transparent;
 }
 
+@media (min-width: 992px) {
+	[data-page-route="Workspaces"] .layout-side-section .desk-sidebar {
+		min-height: calc(100% - 16px);
+	}
+}
+
 .desk-sidebar .standard-sidebar-label {
 	color: rgba(255, 252, 247, 0.58) !important;
 }

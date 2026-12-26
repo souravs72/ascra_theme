@@ -72,4 +72,12 @@ def tokens_to_css_vars(tokens: dict) -> dict[str, str]:
 	css["--primary"] = tokens["primary"]
 	css["--primary-color"] = tokens["primary"]
 	css["--primary-hover"] = tokens["primary_hover"]
+	if "background" in tokens:
+		css["--bg-color"] = tokens["background"]
+	if "surface" in tokens:
+		css["--fg-color"] = tokens["surface"]
+		css["--card-bg"] = tokens["surface"]
+		css["--surface-color"] = tokens["surface"]
+	if "border" in tokens:
+		css["--border-color"] = tokens["border"]
 	return css
