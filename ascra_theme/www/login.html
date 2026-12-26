@@ -1,0 +1,160 @@
+{% extends "templates/web.html" %}
+{% block title %}{{ _("Sign in") }} · {{ app_title }}{% endblock %}
+{% block head_include %}
+<link rel="stylesheet" href="/assets/ascra_theme/css/login.css">
+{% endblock %}
+{% block body_class %}ascra-login-body ascra-login-page{% endblock %}
+{% block page_content %}
+<div class="ascra-login-shell">
+	<section class="ascra-login-hero" aria-label="{{ _('Workspace overview') }}">
+		<div class="ascra-login-brand">
+			<span class="ascra-login-brand-mark" aria-hidden="true">{{ (app_title or "A")[0] | upper }}</span>
+			<span>{{ app_title }}</span>
+		</div>
+
+		<div class="ascra-login-hero-copy">
+			<div class="ascra-login-eyebrow">
+				<span class="ascra-login-eyebrow-dot" aria-hidden="true"></span>
+				<span>{{ _("Enterprise Operations") }}</span>
+			</div>
+			<h1>{{ _("Run production, finance, and inventory in one place.") }}</h1>
+			<p>{{ _("Sign in to access your workspaces, approvals, and real-time operational reporting.") }}</p>
+
+			<div class="ascra-login-pillars">
+				<div class="ascra-login-pillar">
+					<span class="ascra-login-pillar-icon" aria-hidden="true">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg>
+					</span>
+					<div>
+						<strong>{{ _("Manufacturing & Shop Floor") }}</strong>
+						<span>{{ _("Work orders, BOMs, job cards, and quality control.") }}</span>
+					</div>
+				</div>
+				<div class="ascra-login-pillar">
+					<span class="ascra-login-pillar-icon" aria-hidden="true">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+					</span>
+					<div>
+						<strong>{{ _("Accounting & Compliance") }}</strong>
+						<span>{{ _("General ledger, invoicing, payables, and GST reporting.") }}</span>
+					</div>
+				</div>
+				<div class="ascra-login-pillar">
+					<span class="ascra-login-pillar-icon" aria-hidden="true">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+					</span>
+					<div>
+						<strong>{{ _("Inventory & Procurement") }}</strong>
+						<span>{{ _("Multi-warehouse stock, purchasing, and fulfillment.") }}</span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="ascra-login-hero-footer">
+			<span>{{ _("Protected workspace") }}</span>
+			<span aria-hidden="true">·</span>
+			<span>{{ app_title }}</span>
+		</div>
+	</section>
+
+	<main class="ascra-login-main">
+		<div class="ascra-login-card">
+			<section class="for-login">
+				<h2>{{ _("Welcome back") }}</h2>
+				<p class="ascra-login-subtitle">{{ _("Sign in to your account to continue.") }}</p>
+
+				<form class="form-signin form-login" role="form">
+					<div class="form-group">
+						<label for="login_email">{{ _("Email or Username") }}</label>
+						<div class="ascra-input-wrap">
+							<input
+								type="text"
+								id="login_email"
+								class="form-control"
+								placeholder="{{ _('name@company.com') }}"
+								required
+								autofocus
+								autocomplete="username"
+							>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="login_password">{{ _("Password") }}</label>
+						<div class="ascra-input-wrap ascra-input-wrap--password">
+							<input
+								type="password"
+								id="login_password"
+								class="form-control"
+								placeholder="••••••••"
+								required
+								autocomplete="current-password"
+							>
+							<button
+								type="button"
+								class="ascra-password-toggle"
+								aria-label="{{ _('Show password') }}"
+								aria-pressed="false"
+								onclick="(function(btn){var inp=document.getElementById('login_password');var show=inp.type==='password';inp.type=show?'text':'password';btn.setAttribute('aria-pressed',String(show));btn.setAttribute('aria-label',show?'Hide password':'Show password');})(this)"
+							>
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+							</button>
+						</div>
+					</div>
+
+					<div class="ascra-form-meta">
+						<a href="#forgot">{{ _("Forgot password?") }}</a>
+					</div>
+
+					<button class="ascra-btn-submit btn-login" type="submit">
+						<span>{{ _("Sign in") }}</span>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+					</button>
+
+					{% if not disable_signup %}
+					<p class="ascra-auth-switch">
+						{{ _("New here?") }} <a href="#signup">{{ _("Create an account") }}</a>
+					</p>
+					{% endif %}
+
+					<p class="ascra-auth-trust">
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+						<span>{{ _("Encrypted session · Role-based access") }}</span>
+					</p>
+				</form>
+			</section>
+
+			<section class="for-signup {{ 'signup-disabled' if disable_signup else '' }}" style="display:none;">
+				<h2>{{ _("Create your account") }}</h2>
+				<p class="ascra-login-subtitle">{{ _("Enter your details to get started.") }}</p>
+				{%- if not disable_signup -%}
+				{{ signup_form_template }}
+				{%- else -%}
+				<p>{{ _("Signups are currently disabled for this site.") }}</p>
+				{%- endif -%}
+				<p class="ascra-auth-switch"><a href="#login">{{ _("Back to sign in") }}</a></p>
+			</section>
+
+			<section class="for-forgot" style="display:none;">
+				<h2>{{ _("Reset password") }}</h2>
+				<p class="ascra-login-subtitle">{{ _("Enter your email and we will send reset instructions.") }}</p>
+				<form class="form-forgot" role="form">
+					<div class="form-group">
+						<label for="forgot_email">{{ _("Email address") }}</label>
+						<input type="email" id="forgot_email" class="form-control" placeholder="{{ _('name@company.com') }}" required>
+					</div>
+					<button class="ascra-btn-submit btn-forgot" type="submit">{{ _("Send reset link") }}</button>
+					<p class="ascra-auth-switch"><a href="#login">{{ _("Back to sign in") }}</a></p>
+				</form>
+			</section>
+		</div>
+	</main>
+</div>
+{% endblock %}
+{% block script %}
+<script>window.disable_signup = {{ disable_signup and "true" or "false" }};</script>
+<script>{% include "templates/includes/login/login.js" %}</script>
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block sidebar %}{% endblock %}

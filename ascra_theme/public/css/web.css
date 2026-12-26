@@ -1,0 +1,56 @@
+/* Color-only overrides for standard Frappe Website & Portal pages (/me, /orders, etc.).
+ * Preserves native Frappe layout, sidebar, and typography. */
+
+body:not(.ascra-login-page) {
+	background-color: var(--ascra-background, #f6f1e8);
+	color: var(--ascra-ink, #1b2436);
+}
+
+body:not(.ascra-login-page) .navbar {
+	background-color: var(--ascra-ink, #1b2436) !important;
+	border-bottom: 1px solid rgba(255, 252, 247, 0.08);
+}
+
+body:not(.ascra-login-page) .navbar .navbar-brand,
+body:not(.ascra-login-page) .navbar .nav-link,
+body:not(.ascra-login-page) .navbar a {
+	color: var(--ascra-surface, #fffcf7) !important;
+}
+
+body:not(.ascra-login-page) .web-sidebar {
+	background-color: var(--ascra-surface, #fffcf7);
+	border: 1px solid var(--ascra-border, #e4ddd2);
+	border-radius: 8px;
+	padding: 12px;
+}
+
+body:not(.ascra-login-page) .web-sidebar .sidebar-item a {
+	color: var(--ascra-ink, #1b2436);
+}
+
+body:not(.ascra-login-page) .web-sidebar .sidebar-item a:hover,
+body:not(.ascra-login-page) .web-sidebar .sidebar-item a.active {
+	color: var(--ascra-accent, #c45c26);
+}
+
+body:not(.ascra-login-page) .page-card,
+body:not(.ascra-login-page) .my-account-container .account-info,
+body:not(.ascra-login-page) .card {
+	background-color: var(--ascra-surface, #fffcf7);
+	border-color: var(--ascra-border, #e4ddd2);
+}
+
+body:not(.ascra-login-page) a:not(.btn):not(.nav-link):not(.navbar-brand) {
+	color: var(--ascra-accent, #c45c26);
+}
+
+body:not(.ascra-login-page) .btn-primary {
+	background-color: var(--ascra-accent, #c45c26);
+	border-color: var(--ascra-accent, #c45c26);
+	color: #fffcf7;
+}
+
+body:not(.ascra-login-page) .btn-primary:hover {
+	background-color: var(--ascra-accent-hover, #a84b1c);
+	border-color: var(--ascra-accent-hover, #a84b1c);
+}

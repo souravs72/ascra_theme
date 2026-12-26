@@ -1,0 +1,356 @@
+/* Production-grade split-poster login page using Ink & Ember tokens */
+
+.ascra-login-body {
+	margin: 0;
+	min-height: 100dvh;
+	background: var(--ascra-background, #f6f1e8);
+	color: var(--ascra-ink, #1b2436);
+	overflow-x: hidden;
+}
+
+.ascra-login-body .navbar,
+.ascra-login-body header,
+.ascra-login-body footer,
+.ascra-login-body .web-footer,
+.ascra-login-body .page-card {
+	display: none !important;
+}
+
+.ascra-login-body .page-content-wrapper,
+.ascra-login-body .page-content-wrapper > .container,
+.ascra-login-body main.container {
+	max-width: 100% !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.ascra-login-shell {
+	min-height: 100dvh;
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+	background: var(--ascra-background, #f6f1e8);
+}
+
+/* Left Ink Panel */
+.ascra-login-hero {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: clamp(32px, 5vw, 56px);
+	color: var(--ascra-surface, #fffcf7);
+	background:
+		radial-gradient(ellipse 75% 55% at 100% 0%, rgba(var(--ascra-accent-rgb, 196, 92, 38), 0.18) 0%, transparent 58%),
+		radial-gradient(ellipse 60% 50% at 0% 100%, rgba(var(--ascra-primary-rgb, 36, 48, 86), 0.35) 0%, transparent 60%),
+		linear-gradient(165deg, var(--ascra-ink, #1b2436) 0%, #121a2b 52%, #0b111c 100%);
+	overflow: hidden;
+}
+
+.ascra-login-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 4px;
+	background: var(--ascra-accent, #c45c26);
+}
+
+.ascra-login-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	font-weight: 700;
+	font-size: 1.05rem;
+	letter-spacing: 0.04em;
+	color: var(--ascra-surface, #fffcf7);
+}
+
+.ascra-login-brand-mark {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background: var(--ascra-accent, #c45c26);
+	color: #fffcf7;
+	display: grid;
+	place-items: center;
+	font-weight: 700;
+	font-size: 1rem;
+	flex-shrink: 0;
+}
+
+.ascra-login-hero-copy {
+	max-width: 460px;
+	margin: 40px 0;
+}
+
+.ascra-login-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(255, 252, 247, 0.72);
+	margin-bottom: 16px;
+}
+
+.ascra-login-eyebrow-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--ascra-accent, #c45c26);
+}
+
+.ascra-login-hero-copy h1 {
+	font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+	line-height: 1.14;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	color: var(--ascra-surface, #fffcf7);
+	margin: 0 0 16px;
+}
+
+.ascra-login-hero-copy p {
+	font-size: 1rem;
+	line-height: 1.6;
+	color: rgba(255, 252, 247, 0.74);
+	margin: 0 0 28px;
+}
+
+.ascra-login-pillars {
+	display: grid;
+	gap: 12px;
+}
+
+.ascra-login-pillar {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: rgba(255, 252, 247, 0.05);
+	border: 1px solid rgba(255, 252, 247, 0.09);
+}
+
+.ascra-login-pillar-icon {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: rgba(var(--ascra-accent-rgb, 196, 92, 38), 0.18);
+	color: #f39a6d;
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+}
+
+.ascra-login-pillar strong {
+	display: block;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--ascra-surface, #fffcf7);
+	margin-bottom: 2px;
+}
+
+.ascra-login-pillar span {
+	display: block;
+	font-size: 0.82rem;
+	color: rgba(255, 252, 247, 0.66);
+	line-height: 1.45;
+}
+
+.ascra-login-hero-footer {
+	font-size: 0.8rem;
+	color: rgba(255, 252, 247, 0.52);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Right Form Panel */
+.ascra-login-main {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: clamp(24px, 5vw, 48px) 20px;
+	background: var(--ascra-background, #f6f1e8);
+}
+
+.ascra-login-card {
+	width: 100%;
+	max-width: 420px;
+	background: var(--ascra-surface, #fffcf7);
+	border: 1px solid var(--ascra-border, #e4ddd2);
+	border-radius: 16px;
+	padding: clamp(28px, 4vw, 40px);
+	box-shadow: 0 12px 36px rgba(27, 36, 54, 0.08);
+}
+
+.ascra-login-card h2 {
+	font-size: 1.55rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--ascra-ink, #1b2436);
+	margin: 0 0 6px;
+}
+
+.ascra-login-subtitle {
+	font-size: 0.92rem;
+	color: var(--ascra-muted, #6b6f7c);
+	margin: 0 0 24px;
+}
+
+.ascra-login-card .form-group {
+	margin-bottom: 18px;
+}
+
+.ascra-login-card label {
+	display: block;
+	font-size: 0.84rem;
+	font-weight: 600;
+	color: var(--ascra-ink, #1b2436);
+	margin-bottom: 6px;
+}
+
+.ascra-input-wrap {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.ascra-login-card .form-control {
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 14px;
+	font-size: 0.95rem;
+	color: var(--ascra-ink, #1b2436);
+	background: var(--ascra-surface, #fffcf7);
+	border: 1px solid var(--ascra-border, #e4ddd2);
+	border-radius: 10px;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ascra-input-wrap--password .form-control {
+	padding-right: 48px;
+}
+
+.ascra-login-card .form-control:focus {
+	outline: none;
+	border-color: var(--ascra-accent, #c45c26);
+	box-shadow: 0 0 0 3px rgba(var(--ascra-accent-rgb, 196, 92, 38), 0.16);
+}
+
+.ascra-password-toggle {
+	position: absolute;
+	right: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 40px;
+	height: 40px;
+	border: 0;
+	background: transparent;
+	color: var(--ascra-muted, #6b6f7c);
+	border-radius: 8px;
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+	transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ascra-password-toggle:hover {
+	color: var(--ascra-ink, #1b2436);
+	background: rgba(27, 36, 54, 0.05);
+}
+
+.ascra-password-toggle:focus-visible {
+	outline: 2px solid var(--ascra-accent, #c45c26);
+	outline-offset: 2px;
+}
+
+.ascra-form-meta {
+	display: flex;
+	justify-content: flex-end;
+	margin: -6px 0 20px;
+}
+
+.ascra-form-meta a,
+.ascra-auth-switch a {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--ascra-accent, #c45c26);
+	text-decoration: none;
+}
+
+.ascra-form-meta a:hover,
+.ascra-auth-switch a:hover {
+	text-decoration: underline;
+}
+
+.ascra-btn-submit {
+	width: 100%;
+	min-height: 46px;
+	padding: 12px 18px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--ascra-accent, #c45c26);
+	color: #fffcf7;
+	font-size: 0.96rem;
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.ascra-btn-submit:hover {
+	background: var(--ascra-accent-hover, #a84b1c);
+}
+
+.ascra-btn-submit:active {
+	transform: translateY(1px);
+}
+
+.ascra-btn-submit:focus-visible {
+	outline: 2px solid var(--ascra-primary, #243056);
+	outline-offset: 2px;
+}
+
+.ascra-auth-trust {
+	margin: 18px 0 0;
+	padding-top: 16px;
+	border-top: 1px solid var(--ascra-border, #e4ddd2);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	font-size: 0.78rem;
+	color: var(--ascra-muted, #6b6f7c);
+}
+
+.ascra-auth-switch {
+	margin: 16px 0 0;
+	text-align: center;
+	font-size: 0.88rem;
+	color: var(--ascra-muted, #6b6f7c);
+}
+
+@media (max-width: 900px) {
+	.ascra-login-shell {
+		grid-template-columns: 1fr;
+	}
+
+	.ascra-login-hero {
+		padding: 28px 20px;
+	}
+
+	.ascra-login-hero-copy {
+		margin: 24px 0 16px;
+	}
+
+	.ascra-login-pillars {
+		display: none;
+	}
+}

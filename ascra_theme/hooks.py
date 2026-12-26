@@ -13,6 +13,11 @@ app_include_js = [
 	"/assets/ascra_theme/js/ascra_theme.js",
 ]
 
+web_include_css = [
+	"/assets/ascra_theme/css/tokens.css",
+	"/assets/ascra_theme/css/web.css",
+]
+
 after_install = "ascra_theme.install.after_install"
 after_migrate = "ascra_theme.install.after_migrate"
 before_uninstall = "ascra_theme.install.before_uninstall"
