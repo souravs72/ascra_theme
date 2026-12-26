@@ -24,24 +24,17 @@ body:not(.ascra-login-page) .web-sidebar {
 	padding: 12px;
 }
 
+body:not(.ascra-login-page) a:not(.btn):not(.nav-link):not(.navbar-brand):not(.sidebar-item a) {
+	color: var(--ascra-accent, #c45c26);
+}
+
 body:not(.ascra-login-page) .web-sidebar .sidebar-item a {
-	color: var(--ascra-ink, #1b2436);
+	color: var(--ascra-ink, #1b2436) !important;
 }
 
 body:not(.ascra-login-page) .web-sidebar .sidebar-item a:hover,
 body:not(.ascra-login-page) .web-sidebar .sidebar-item a.active {
-	color: var(--ascra-accent, #c45c26);
-}
-
-body:not(.ascra-login-page) .page-card,
-body:not(.ascra-login-page) .my-account-container .account-info,
-body:not(.ascra-login-page) .card {
-	background-color: var(--ascra-surface, #fffcf7);
-	border-color: var(--ascra-border, #e4ddd2);
-}
-
-body:not(.ascra-login-page) a:not(.btn):not(.nav-link):not(.navbar-brand) {
-	color: var(--ascra-accent, #c45c26);
+	color: var(--ascra-accent, #c45c26) !important;
 }
 
 body:not(.ascra-login-page) .btn-primary {

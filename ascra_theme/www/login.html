@@ -2,6 +2,16 @@
 {% block title %}{{ _("Sign in") }} · {{ app_title }}{% endblock %}
 {% block head_include %}
 <link rel="stylesheet" href="/assets/ascra_theme/css/login.css">
+<style>
+	.navbar, header, footer, .web-footer, .page-card { display: none !important; }
+	html, body { margin: 0 !important; padding: 0 !important; min-height: 100dvh; overflow-x: hidden; }
+	.page-content-wrapper, .page-content-wrapper > .container, main.container, main.my-4 {
+		max-width: 100% !important;
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+</style>
 {% endblock %}
 {% block body_class %}ascra-login-body ascra-login-page{% endblock %}
 {% block page_content %}
