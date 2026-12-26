@@ -33,9 +33,12 @@ def get_portal_context(context):
 				limit=5,
 				order_by="posting_date desc",
 			)
-			context.stats["outstanding"] = (
-				frappe.db.get_value("Customer", customer, "outstanding_amount") or 0.0
+			outstanding_rows = frappe.get_all(
+				"Sales Invoice",
+				filters={"customer": customer, "docstatus": 1, "outstanding_amount": [">", 0]},
+				fields=["outstanding_amount"],
 			)
+			context.stats["outstanding"] = sum(float(r.get("outstanding_amount") or 0) for r in outstanding_rows)
 		if frappe.db.exists("DocType", "Issue"):
 			context.stats["issues"] = frappe.db.count("Issue", {"customer": customer, "status": "Open"})
 
@@ -48,9 +51,14 @@ def get_portal_context(context):
 def _customer_for_user(user: str):
 	if not frappe.db.exists("DocType", "Contact"):
 		return None
-	contact_name = frappe.db.get_value("Contact", {"email_id": user}, "name")
+	contact_name = (
+		frappe.db.get_value("Contact", {"user": user}, "name")
+		or frappe.db.get_value("Contact", {"email_id": user}, "name")
+	)
 	if not contact_name or not frappe.db.exists("DocType", "Dynamic Link"):
 		return None
 	return frappe.db.get_value(
-		"Dynamic Link", {"parent": contact_name, "link_doctype": "Customer"}, "link_name"
+		"Dynamic Link",
+		{"parent": contact_name, "parenttype": "Contact", "link_doctype": "Customer"},
+		"link_name",
 	)

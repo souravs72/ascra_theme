@@ -15,25 +15,25 @@ def _require_theme_read():
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["GET", "POST"])
 def get_theme():
 	_require_theme_read()
 	return ok("Theme loaded", get_boot_payload())
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["GET", "POST"])
 def get_tokens_api():
 	_require_theme_read()
 	return ok("Tokens", get_tokens())
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["GET", "POST"])
 def get_sidebar():
 	_require_theme_read()
 	return ok("Sidebar", {"pages": get_sidebar_pages()})
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def reset_theme():
 	if not frappe.has_permission("Ascra Theme Settings", "write"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
@@ -44,8 +44,10 @@ def reset_theme():
 		frappe.throw(_("Reset failed: {0}").format(str(exc)))
 
 
-@frappe.whitelist()
-def get_manufacturing_operations(company=None, from_date=None, to_date=None):
+@frappe.whitelist(methods=["GET", "POST"])
+def get_manufacturing_operations(
+	company: str | None = None, from_date: str | None = None, to_date: str | None = None
+):
 	if frappe.session.user == "Guest":
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	try:

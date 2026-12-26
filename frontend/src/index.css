@@ -1,4 +1,4 @@
-@import url("/assets/ascra_theme/css/tokens.css");
+@import "../../ascra_theme/public/css/tokens.css";
 
 @tailwind base;
 @tailwind components;

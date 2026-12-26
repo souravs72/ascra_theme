@@ -5,6 +5,12 @@
 	.navbar, header, footer, .web-footer, .page-card { display: none !important; }
 	html, body { margin: 0; min-height: 100dvh; }
 	body { background: var(--ascra-background, #F6F1E8); }
+	.page-content-wrapper, .page-content-wrapper > .container, main.container {
+		max-width: 100% !important;
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
 </style>
 {% endblock %}
 {% block page_content %}

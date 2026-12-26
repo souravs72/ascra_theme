@@ -29,7 +29,12 @@
 				</div>
 				<div class="flex gap-2">
 					<Button @click="reload">Reload</Button>
-					<Button variant="solid" theme="orange" :loading="resetting" @click="reset">
+					<Button
+						variant="solid"
+						class="!bg-ember !text-white hover:!bg-[#A84B1C]"
+						:loading="resetting"
+						@click="reset"
+					>
 						Reset defaults
 					</Button>
 				</div>
@@ -71,7 +76,7 @@
 						<div class="px-3 py-2 text-sm opacity-80">Accounting</div>
 						<div class="px-3 py-2 text-sm opacity-80">CRM</div>
 					</div>
-					<div class="lg:col-span-4 rounded-xl border border-[#E4DDD2] bg-surface p-5">
+					<div class="lg:col-span-4 rounded-xl border border-[#E4DDD2] bg-[#FFFCF7] p-5">
 						<div class="flex justify-between items-center mb-4">
 							<div>
 								<p class="font-medium">Sales Invoice</p>
@@ -85,7 +90,7 @@
 						</div>
 						<div class="mt-6 flex justify-end gap-2">
 							<Button>Cancel</Button>
-							<Button variant="solid" theme="orange">Save</Button>
+							<Button variant="solid" class="!bg-ember !text-white hover:!bg-[#A84B1C]">Save</Button>
 						</div>
 					</div>
 				</section>

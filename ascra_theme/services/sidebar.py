@@ -8,6 +8,28 @@ from frappe.desk.utils import slug
 DEFAULT_ICON = "arrow-small-right"
 ICON_NAME_RE = re.compile(r"^[a-z0-9-]+$")
 
+DEFAULT_WORKSPACE_ICONS = {
+	"Home": "home",
+	"Accounting": "text-box",
+	"Buying": "clipboard-list",
+	"Selling": "document-list",
+	"Stock": "grid-twotone",
+	"Assets": "briefcase",
+	"Manufacturing": "cog-loop",
+	"Quality": "check-list",
+	"Projects": "calendar",
+	"Support": "alert-circle",
+	"HR": "account",
+	"Helpdesk": "chat-round-dots",
+	"CRM": "person",
+	"Users": "account",
+	"Website": "globe",
+	"Payroll": "text-box",
+	"ERPNext Settings": "cog",
+	"Tools": "wrench",
+	"Operations": "gauge",
+}
+
 
 def validate_workspace_icon(doc, method=None):
 	icon = (doc.get("ascra_animated_icon") or "").strip()
@@ -67,10 +89,25 @@ def _build_sidebar_pages():
 	if order_map:
 		parent_pages.sort(key=lambda page: order_map.get(page.get("name"), (10_000, None))[0])
 
+	page_names = [row.get("name") for row in parent_pages if row.get("name")]
+	workspace_icons = {}
+	if page_names:
+		workspace_icons = {
+			ws.name: ws.ascra_animated_icon
+			for ws in frappe.get_all(
+				"Workspace",
+				filters={"name": ["in", page_names]},
+				fields=["name", "ascra_animated_icon"],
+			)
+			if ws.ascra_animated_icon
+		}
+
 	for row in parent_pages:
-		custom_icon = frappe.db.get_value("Workspace", row.get("name"), "ascra_animated_icon")
-		nav_icon = order_map.get(row.get("name"), (None, None))[1]
-		row["animated_icon"] = nav_icon or custom_icon or DEFAULT_ICON
+		name = row.get("name")
+		custom_icon = workspace_icons.get(name)
+		nav_icon = order_map.get(name, (None, None))[1]
+		default_icon = DEFAULT_WORKSPACE_ICONS.get(name) or DEFAULT_WORKSPACE_ICONS.get(row.get("title"))
+		row["animated_icon"] = nav_icon or custom_icon or default_icon or DEFAULT_ICON
 		row["route"] = workspace_route(row)
 
 	return parent_pages

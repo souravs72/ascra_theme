@@ -522,6 +522,9 @@ body.web-page .web-sidebar {
 
 .ascra-portal-active .web-sidebar .sidebar-item a,
 body.web-page .web-sidebar .sidebar-item a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
 	color: var(--ascra-ink) !important;
 	font-weight: 500;
 }

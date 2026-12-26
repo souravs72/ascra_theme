@@ -136,6 +136,8 @@ def build_insight(kpis, actions, persona="manager"):
 
 
 def _persona(caps):
+	if not caps.get("any"):
+		return "observer"
 	if caps["is_manager"]:
 		return "manager"
 	if caps["is_operator"] and not caps["is_user"]:

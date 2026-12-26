@@ -34,11 +34,49 @@ PROJECT = "AP-200 Pump Line"
 ROUTING = "AP-200 Standard Route"
 FLOOR = "Main Assembly Floor"
 
+HSN_BY_ITEM = {
+	FG_ITEM: "84137010",
+	RM_HOUSING: "73259910",
+	RM_MOTOR: "85015210",
+	RM_SEAL: "84842000",
+	SCRAP_ITEM: "72044900",
+}
+
+
+def _hsn_code(item_code):
+	code = HSN_BY_ITEM.get(item_code)
+	if not code or not frappe.db.exists("DocType", "GST HSN Code"):
+		return None
+	if not frappe.db.exists("GST HSN Code", code):
+		frappe.get_doc({"doctype": "GST HSN Code", "hsn_code": code, "description": item_code}).insert(
+			ignore_permissions=True
+		)
+	return code
+
+
+def ensure_company():
+	"""Create Ascra Technologies if missing (fresh sites / UAT)."""
+	if frappe.db.exists("Company", COMPANY):
+		return
+	frappe.get_doc(
+		{
+			"doctype": "Company",
+			"company_name": COMPANY,
+			"abbr": "AT",
+			"default_currency": CURRENCY,
+			"country": "India",
+			"create_chart_of_accounts_based_on": "Standard Template",
+			"chart_of_accounts": "Standard",
+			"domain": "Manufacturing",
+		}
+	).insert(ignore_permissions=True)
+
 
 def execute():
 	frappe.set_user("Administrator")
 	log = []
 	for label, fn in (
+		("company", ensure_company),
 		("warehouses", _warehouses),
 		("settings", _settings),
 		("parties", _parties),
@@ -139,7 +177,7 @@ def _warehouses():
 def _ensure(doctype, name, values):
 	if frappe.db.exists(doctype, name):
 		return frappe.get_doc(doctype, name)
-	doc = frappe.get_doc({"doctype": doctype, **values})
+	doc = frappe.get_doc({"doctype": doctype, "name": name, **values})
 	doc.insert(ignore_permissions=True)
 	return doc
 
@@ -169,7 +207,7 @@ def _link_address(link_doctype, link_name, line, city="Pune"):
 
 
 def _parties():
-	_ensure(
+	cust_a = _ensure(
 		"Customer",
 		CUSTOMER_A,
 		{
@@ -181,7 +219,7 @@ def _parties():
 			"gst_category": "Unregistered",
 		},
 	)
-	_ensure(
+	cust_b = _ensure(
 		"Customer",
 		CUSTOMER_B,
 		{
@@ -194,7 +232,7 @@ def _parties():
 		},
 	)
 	sg = frappe.db.get_value("Supplier Group", {"is_group": 0}) or "All Supplier Groups"
-	_ensure(
+	cast = _ensure(
 		"Supplier",
 		SUPPLIER_CAST,
 		{
@@ -206,7 +244,7 @@ def _parties():
 			"gst_category": "Unregistered",
 		},
 	)
-	_ensure(
+	motor = _ensure(
 		"Supplier",
 		SUPPLIER_MOTOR,
 		{
@@ -218,10 +256,10 @@ def _parties():
 			"gst_category": "Unregistered",
 		},
 	)
-	_link_address("Customer", CUSTOMER_A, "14 Industrial Estate, Chakan")
-	_link_address("Customer", CUSTOMER_B, "88 Harbour Road, Nhava")
-	_link_address("Supplier", SUPPLIER_CAST, "22 Foundry Road, Kolhapur", "Kolhapur")
-	_link_address("Supplier", SUPPLIER_MOTOR, "7 Motor Complex, Bhosari")
+	_link_address("Customer", cust_a.name, "14 Industrial Estate, Chakan")
+	_link_address("Customer", cust_b.name, "88 Harbour Road, Nhava")
+	_link_address("Supplier", cast.name, "22 Foundry Road, Kolhapur", "Kolhapur")
+	_link_address("Supplier", motor.name, "7 Motor Complex, Bhosari")
 
 	if frappe.db.exists("DocType", "Project") and not frappe.db.exists(
 		"Project", {"project_name": PROJECT}
@@ -319,6 +357,9 @@ def _item(code, name, group, **extra):
 	for key in ("is_purchase_item", "is_sales_item", "valuation_rate", "standard_rate"):
 		if key in extra:
 			doc.set(key, extra[key])
+	hsn = _hsn_code(code)
+	if hsn:
+		doc.gst_hsn_code = hsn
 	doc.insert(ignore_permissions=True)
 	return doc
 
@@ -587,14 +628,23 @@ def _selling():
 		so2.submit()
 
 
+def _party_name(doctype, label):
+	return (
+		frappe.db.get_value(doctype, {"name": label}, "name")
+		or frappe.db.get_value(doctype, {doctype.lower().replace(" ", "_") + "_name": label}, "name")
+		or label
+	)
+
+
 def _buying():
-	if frappe.db.exists("Purchase Order", {"supplier": SUPPLIER_MOTOR}):
+	motor = _party_name("Supplier", SUPPLIER_MOTOR)
+	if frappe.db.exists("Purchase Order", {"supplier": motor}):
 		return
 	buying_pl = "Standard Buying" if frappe.db.exists("Price List", "Standard Buying") else None
 	po = frappe.get_doc(
 		{
 			"doctype": "Purchase Order",
-			"supplier": SUPPLIER_MOTOR,
+			"supplier": motor,
 			"company": COMPANY,
 			"transaction_date": today(),
 			"schedule_date": add_days(today(), 4),
