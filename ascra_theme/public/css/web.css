@@ -1,40 +1,74 @@
 /* Color-only overrides for standard Frappe Website & Portal pages (/me, /orders, etc.).
- * Preserves native Frappe layout, sidebar, and typography. */
+ * Preserves native Frappe layout, sidebar structure, and typography. */
 
 body:not(.ascra-login-page) {
 	background-color: var(--ascra-background, #f6f1e8);
 	color: var(--ascra-ink, #1b2436);
 }
 
+/* Navbar: blue/ink bar with light top-level links, dark text inside dropdowns */
 body:not(.ascra-login-page) .navbar {
 	background-color: var(--ascra-ink, #1b2436) !important;
 	border-bottom: 1px solid rgba(255, 252, 247, 0.08);
 }
 
 body:not(.ascra-login-page) .navbar .navbar-brand,
-body:not(.ascra-login-page) .navbar .nav-link,
-body:not(.ascra-login-page) .navbar a {
+body:not(.ascra-login-page) .navbar .navbar-nav > li > a,
+body:not(.ascra-login-page) .navbar .navbar-nav > .nav-item > .nav-link {
 	color: var(--ascra-surface, #fffcf7) !important;
 }
 
+body:not(.ascra-login-page) .navbar .dropdown-menu {
+	background-color: var(--ascra-surface, #fffcf7) !important;
+	border: 1px solid var(--ascra-border, #e4ddd2) !important;
+}
+
+body:not(.ascra-login-page) .navbar .dropdown-menu a,
+body:not(.ascra-login-page) .navbar .dropdown-menu .dropdown-item {
+	color: var(--ascra-ink, #1b2436) !important;
+}
+
+body:not(.ascra-login-page) .navbar .dropdown-menu a:hover,
+body:not(.ascra-login-page) .navbar .dropdown-menu .dropdown-item:hover,
+body:not(.ascra-login-page) .navbar .dropdown-menu .dropdown-item:focus {
+	background-color: var(--ascra-background, #f6f1e8) !important;
+	color: var(--ascra-ink, #1b2436) !important;
+}
+
+/* Portal sidebar: standard Frappe structure with blue/ink background */
 body:not(.ascra-login-page) .web-sidebar {
-	background-color: var(--ascra-surface, #fffcf7);
-	border: 1px solid var(--ascra-border, #e4ddd2);
+	background-color: var(--ascra-ink, #1b2436);
 	border-radius: 8px;
 	padding: 12px;
 }
 
-body:not(.ascra-login-page) a:not(.btn):not(.nav-link):not(.navbar-brand):not(.sidebar-item a) {
-	color: var(--ascra-accent, #c45c26);
-}
-
 body:not(.ascra-login-page) .web-sidebar .sidebar-item a {
-	color: var(--ascra-ink, #1b2436) !important;
+	color: rgba(255, 252, 247, 0.88) !important;
+	border-radius: 6px;
+	padding: 6px 10px;
+	display: block;
 }
 
-body:not(.ascra-login-page) .web-sidebar .sidebar-item a:hover,
+body:not(.ascra-login-page) .web-sidebar .sidebar-item a:hover {
+	background-color: rgba(255, 252, 247, 0.1);
+	color: #fffcf7 !important;
+}
+
 body:not(.ascra-login-page) .web-sidebar .sidebar-item a.active {
-	color: var(--ascra-accent, #c45c26) !important;
+	background-color: var(--ascra-accent, #c45c26);
+	color: #fffcf7 !important;
+}
+
+/* Cards & content surfaces */
+body:not(.ascra-login-page) .page-card,
+body:not(.ascra-login-page) .my-account-container .account-info,
+body:not(.ascra-login-page) .card {
+	background-color: var(--ascra-surface, #fffcf7);
+	border-color: var(--ascra-border, #e4ddd2);
+}
+
+body:not(.ascra-login-page) a:not(.btn):not(.nav-link):not(.navbar-brand):not(.dropdown-item):not(.sidebar-item a) {
+	color: var(--ascra-accent, #c45c26);
 }
 
 body:not(.ascra-login-page) .btn-primary {
