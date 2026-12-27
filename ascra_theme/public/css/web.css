@@ -6,6 +6,10 @@ body:not(.ascra-login-page) {
 	color: var(--ascra-ink, #1b2436);
 }
 
+body:not(.ascra-login-page) .container {
+	max-width: 100%;
+}
+
 /* Navbar: blue/ink bar with light top-level links, dark text inside dropdowns */
 body:not(.ascra-login-page) .navbar {
 	background-color: var(--ascra-ink, #1b2436) !important;
