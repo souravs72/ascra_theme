@@ -105,3 +105,14 @@ body,
 	background-color: var(--ascra-accent-hover, #a84b1c);
 	border-color: var(--ascra-accent-hover, #a84b1c);
 }
+
+/* Full-width report datatable stretching when Toggle Full Width is active */
+body.full-width .datatable .dt-header,
+body.full-width .datatable .dt-scrollable,
+body.full-width .datatable .dt-footer {
+	min-width: 100%;
+}
+
+body.full-width .datatable .dt-scrollable .dt-row {
+	min-width: 100%;
+}
