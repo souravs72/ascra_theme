@@ -1,5 +1,5 @@
 /* Color-only overrides for standard Frappe Desk.
- * Preserves native Frappe layout, sidebar structure, and controls. */
+ * Preserves native Frappe layout, widths, sidebar structure, and controls. */
 
 body,
 .page-container,
@@ -14,18 +14,10 @@ body,
 .layout-side-section .standard-sidebar,
 .desk-sidebar {
 	background-color: var(--ascra-ink, #1b2436);
-	border-radius: var(--border-radius-md, 8px);
-	padding: 8px;
 	--text-color: rgba(255, 252, 247, 0.88);
 	--text-muted: rgba(255, 252, 247, 0.6);
 	--icon-stroke: rgba(255, 252, 247, 0.85);
 	--icon-fill: transparent;
-}
-
-@media (min-width: 992px) {
-	[data-page-route="Workspaces"] .layout-side-section .desk-sidebar {
-		min-height: calc(100% - 16px);
-	}
 }
 
 .desk-sidebar .standard-sidebar-label {
@@ -104,15 +96,4 @@ body,
 .btn.btn-primary:hover {
 	background-color: var(--ascra-accent-hover, #a84b1c);
 	border-color: var(--ascra-accent-hover, #a84b1c);
-}
-
-/* Full-width report datatable stretching when Toggle Full Width is active */
-body.full-width .datatable .dt-header,
-body.full-width .datatable .dt-scrollable,
-body.full-width .datatable .dt-footer {
-	min-width: 100%;
-}
-
-body.full-width .datatable .dt-scrollable .dt-row {
-	min-width: 100%;
 }

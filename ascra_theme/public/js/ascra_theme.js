@@ -11,19 +11,7 @@
 		});
 	};
 
-	ascra_theme.ensure_full_width = function () {
-		try {
-			if (localStorage.container_fullwidth === undefined) {
-				localStorage.container_fullwidth = "true";
-			}
-			if (localStorage.container_fullwidth === "true") {
-				document.body.classList.add("full-width");
-			}
-		} catch (e) {}
-	};
-
 	$(document).ready(() => {
-		ascra_theme.ensure_full_width();
 		if (frappe.boot && frappe.boot.ascra_theme) {
 			ascra_theme.apply_tokens(frappe.boot.ascra_theme);
 		}
